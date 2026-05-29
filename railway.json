@@ -1,0 +1,12 @@
+{
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "cd 后台管理系统_beif/backend && npm install && npm run build"
+  },
+  "deploy": {
+    "startCommand": "cd 后台管理系统_beif/backend && npm run start",
+    "healthcheckPath": "/",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}
