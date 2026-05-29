@@ -1,0 +1,96 @@
+/* ============================================================
+   商务蓝主题 — 员工活动页
+   色彩: #1B5AC1 主蓝 / #3B82F6 辅助 / #f0f5fb 底色
+   ============================================================ */
+
+.page-container {
+  min-height: 100vh; background: #f0f5fb; padding: 24rpx;
+}
+
+.section {
+  background: #fff; border-radius: 22rpx; margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(27,90,193,.06); overflow: hidden;
+}
+
+.section-title {
+  font-size: 31rpx; font-weight: 800; color: #1B5AC1;
+  padding: 26rpx 28rpx;
+  background: linear-gradient(135deg, #EEF2FF, #DBEAFE);
+  display: flex; align-items: center;
+}
+.section-title::before {
+  content: ''; width: 8rpx; height: 32rpx;
+  background: linear-gradient(180deg, #3B82F6, #1B5AC1);
+  border-radius: 4rpx; margin-right: 16rpx;
+}
+
+.picker-row { display: flex; justify-content: space-between; align-items: center; padding: 28rpx; color: #1A2332; font-size: 28rpx; }
+.arrow { font-size: 36rpx; color: #3B82F6; font-weight: bold; }
+
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24rpx 28rpx; border-bottom: 2rpx solid #F1F5F9; transition: background .2s;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row:active { background: #F8FAFC; }
+
+.info-label { font-size: 27rpx; color: #5C6878; }
+.info-value { font-size: 27rpx; color: #1A2332; max-width: 60%; text-align: right; font-weight: 500; }
+
+.share-btn-container { padding: 28rpx; display: flex; flex-direction: column; gap: 20rpx; }
+
+.share-btn {
+  width: 100%; height: 88rpx; line-height: 88rpx;
+  background: #fff; border: 2.5rpx solid #3B82F6; color: #3B82F6;
+  font-size: 30rpx; font-weight: 600; border-radius: 44rpx; text-align: center;
+  transition: all .25s;
+}
+
+.share-btn.simulate-btn {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #fff; border: none;
+  box-shadow: 0 8rpx 24rpx rgba(16,185,129,.35);
+}
+.share-btn.primary {
+  background: linear-gradient(135deg, #1B5AC1, #2563EB, #3B82F6);
+  color: #fff; border: none;
+  box-shadow: 0 8rpx 24rpx rgba(27,90,193,.35);
+  position: relative; overflow: hidden;
+}
+.share-btn.primary::before {
+  content: ''; position: absolute; top: 0; left: -120%;
+  width: 70%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.18), transparent);
+  animation: shareBtnShine 3s infinite;
+}
+@keyframes shareBtnShine { 0%{left:-120%} 50%,100%{left:200%} }
+
+.share-btn::after { border: none; }
+.share-btn:active { transform: scale(.97); opacity: .92; }
+
+.loading { text-align: center; padding: 48rpx; color: #94A3B8; font-size: 27rpx; }
+
+.invite-code-banner {
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  border-radius: 22rpx; padding: 30rpx; margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 20rpx rgba(59,130,246,.12);
+  border: 2rpx solid rgba(59,130,246,.15);
+}
+
+.banner-content { display: flex; justify-content: space-between; align-items: center; }
+.banner-left { display: flex; align-items: center; }
+.banner-icon { font-size: 46rpx; margin-right: 18rpx; }
+
+.banner-info { display: flex; flex-direction: column; }
+.banner-title { font-size: 29rpx; font-weight: 700; color: #1B5AC1; margin-bottom: 6rpx; }
+.banner-desc { font-size: 22rpx; color: #5C6878; }
+
+.banner-code {
+  font-size: 38rpx; font-weight: 800; color: #1B5AC1;
+  letter-spacing: 6rpx; font-family: "Courier New", monospace;
+  background: #fff; padding: 14rpx 22rpx;
+  border-radius: 14rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,.06);
+}
+
+.share-tip { text-align: center; padding: 20rpx 28rpx; background: #EFF6FF; color: #2563EB; font-size: 24rpx; border-radius: 16rpx; }
+.share-tip.warning { background: #FEF3C7; color: #D97706; }

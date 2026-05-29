@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/admin_index/index",
+    "pages/admin_my/index",
+    "pages/admin_settings/index",
+    "pages/staff_index/index",
+    "pages/staff_my/index",
+    "pages/edit_profile/index",
+    "pages/my_balance/index",
+    "pages/my_settings/index",
+    "pages/campaign_shop/index",
+    "pages/my_cart/index",
+    "pages/my_orders/index",
+    "pages/campaign_detail/index",
+    "pages/my_activities/index",
+    "pages/campaign_list/index",
+    "pages/browse_logs/index",
+    "pages/activity-setting/index",
+    "pages/staff_activity/index",
+    "pages/staff_orders/index",
+    "pages/staff_customers/index",
+    "pages/customer_detail/index",
+    "pages/customer-management/index",
+    "pages/staff_daily_report/index",
+    "pages/daily_report/index",
+    "pages/user_simulate/index",
+    "pages/store_management/index",
+    "pages/test_pay/index",
+    "pages/activity/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1B5AC1",
+    "navigationBarTitleText": "优智创美容",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/admin_index/index",
+        "iconPath": "images/icon/index.png",
+        "selectedIconPath": "images/icon/index-1.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/admin_my/index",
+        "iconPath": "images/icon/my.png",
+        "selectedIconPath": "images/icon/my-1.png",
+        "text": "我的"
+      }
+    ]
+  }
+}

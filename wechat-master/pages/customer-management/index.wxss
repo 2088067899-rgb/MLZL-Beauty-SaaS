@@ -1,0 +1,310 @@
+/* 客户管理页面样式 */
+.page-container {
+  min-height: 100vh;
+  background: #f0f2f5;
+  padding-bottom: 160rpx;
+}
+
+/* 搜索区域 */
+.search-section {
+  padding: 16rpx 24rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f0f2f5;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+  height: 72rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  height: 40rpx;
+}
+
+.search-btn {
+  background: #1890ff;
+  color: #fff;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  margin-left: 16rpx;
+}
+
+.clear-btn {
+  font-size: 28rpx;
+  color: #999;
+  padding: 8rpx 16rpx;
+}
+
+/* 统计卡片 */
+.stats-card {
+  margin: 24rpx;
+  background: linear-gradient(145deg, #1e4988 0%, #2563b8 50%, #2d70c9 100%);
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  color: #fff;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.stats-row:last-child {
+  margin-bottom: 0;
+}
+
+.stats-item {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stats-value.price {
+  color: #ffd700;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+/* 客户列表区域 */
+.customer-section {
+  padding: 0 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 24rpx 28rpx;
+  border-radius: 16rpx 16rpx 0 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.header-line {
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #f0c14b, #d4a836);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+.header-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.customer-count {
+  font-size: 26rpx;
+  color: #999;
+  margin-left: auto;
+}
+
+/* 加载状态 */
+.loading-box {
+  background: #fff;
+  padding: 80rpx 0;
+  border-radius: 0 0 16rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e6f7ff;
+  border-top-color: #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 客户卡片 */
+.customer-list {
+  background: #fff;
+  border-radius: 0 0 16rpx 16rpx;
+  padding: 24rpx;
+}
+
+.customer-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: #fafafa;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.customer-card:last-child {
+  margin-bottom: 0;
+}
+
+.customer-card:active {
+  background: #f0f0f0;
+}
+
+.customer-left {
+  margin-right: 24rpx;
+}
+
+.customer-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0f0f0;
+  position: relative;
+}
+
+.customer-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.vip-badge {
+  position: absolute;
+  bottom: -4rpx;
+  right: -4rpx;
+  background: linear-gradient(135deg, #ffd700 0%, #ff9500 100%);
+  color: #fff;
+  font-size: 18rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 10rpx;
+  font-weight: bold;
+}
+
+.customer-center {
+  flex: 1;
+}
+
+.customer-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.customer-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.customer-phone {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.customer-meta-row {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.meta-icon {
+  margin-right: 4rpx;
+  font-size: 22rpx;
+}
+
+.customer-time-row {
+  display: flex;
+  gap: 24rpx;
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.time-text.highlight {
+  color: #ff9500;
+}
+
+.customer-right {
+  padding-left: 16rpx;
+}
+
+.arrow-icon {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+/* 空状态 */
+.empty-state {
+  background: #fff;
+  padding: 100rpx 0;
+  border-radius: 0 0 16rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+  font-size: 26rpx;
+  background: #fff;
+  border-radius: 0 0 16rpx 16rpx;
+}
+
+/* 底部安全区 */
+.bottom-safe {
+  height: 160rpx;
+}

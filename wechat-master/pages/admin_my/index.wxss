@@ -1,0 +1,340 @@
+/* pages/admin_my/index.wxss */
+/* 优智创美容拓客 - 管理员"我的"页面 | 蓝金商务主题 */
+
+page {
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.my-container {
+  padding-bottom: 40rpx;
+}
+
+/* ===== 用户信息头部 ===== */
+.user-header {
+  position: relative;
+  padding-bottom: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 340rpx;
+  background: linear-gradient(145deg, #1a2a4a 0%, #2d4a7c 45%, #3d6098 100%);
+  border-radius: 0 0 50% 50% / 0 0 70rpx 70rpx;
+  overflow: hidden;
+}
+
+.header-bg::before {
+  content: '';
+  position: absolute;
+  top: -80rpx;
+  right: -60rpx;
+  width: 280rpx;
+  height: 280rpx;
+  background: radial-gradient(circle, rgba(240,193,75,0.12) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.header-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 20rpx;
+  left: 30rpx;
+  width: 140rpx;
+  height: 140rpx;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+/* 用户信息区 */
+.user-info-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 96rpx 36rpx 36rpx;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-right: 28rpx;
+}
+
+.avatar {
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 50%;
+  border: 5rpx solid rgba(255,255,255,0.95);
+  box-shadow:
+    0 6rpx 24rpx rgba(0,0,0,0.18),
+    0 2rpx 8rpx rgba(240,193,75,0.15);
+  background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+}
+
+.vip-badge {
+  position: absolute;
+  bottom: -2rpx;
+  right: -2rpx;
+  background: linear-gradient(135deg, #f0c14b, #d4a836);
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: bold;
+  padding: 4rpx 12rpx;
+  border-radius: 18rpx 18rpx 18rpx 4rpx;
+  border: 2rpx solid #fff;
+  box-shadow: 0 2rpx 8rpx rgba(212,168,54,0.35);
+  letter-spacing: 1rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0,0,0,0.15);
+  letter-spacing: 1rpx;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.75);
+}
+
+/* 编辑按钮 */
+.edit-btn {
+  width:64rpx;
+  height: 64rpx;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2rpx solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.edit-btn:active {
+  background: rgba(255,255,255,0.28);
+  transform: scale(0.92);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.edit-icon {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== 统计数据行 ===== */
+.stats-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  margin: 0 24rpx;
+  padding: 32rpx 0;
+  border-radius: 20rpx;
+  box-shadow:
+    0 8rpx 32rpx rgba(26,42,74,0.1),
+    0 2rpx 8rpx rgba(26,42,74,0.04);
+  z-index: 1;
+}
+
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+
+.stats-item:active {
+  transform: scale(0.94);
+}
+
+.stats-num {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1a2a4a;
+  margin-bottom: 8rpx;
+  font-family: "DIN Alternate", -apple-system, sans-serif;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: #888;
+  font-weight: 400;
+}
+
+.stats-divider {
+  width: 1rpx;
+  height: 44rpx;
+  background: linear-gradient(180deg, transparent, rgba(26,42,74,0.15), transparent);
+}
+
+/* ===== 菜单区域 ===== */
+.menu-section {
+  padding: 0 24rpx;
+}
+
+.menu-group {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(26,42,74,0.06);
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.group-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 26rpx 28rpx 14rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 菜单列表 */
+.menu-list {
+  padding: 0 4rpx;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 24rpx;
+  border-bottom: 1rpx solid rgba(26,42,74,0.04);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-row:active {
+  background: rgba(26,42,74,0.03);
+}
+
+.menu-row:active .row-icon {
+  transform: scale(0.9);
+}
+
+.menu-row-left {
+  display: flex;
+  align-items: center;
+}
+
+.row-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  transition: transform 0.25s ease;
+}
+
+/* 各图标渐变背景色 */
+.row-icon.wallet {
+  background: linear-gradient(135deg, #fef3e8, #fdd07a);
+  color: #c97a00;
+}
+
+.row-icon.address {
+  background: linear-gradient(135deg, #e8f7ef, #a8e6cf);
+  color: #2d8a5e;
+}
+
+.row-icon.customer {
+  background: linear-gradient(135deg, #e8f0fe, #91baf7);
+  color: #2d5a9e;
+}
+
+.row-icon.feedback {
+  background: linear-gradient(135deg, #fdf2fb, #eeb8df);
+  color: #8e3a6d;
+}
+
+.row-icon.about {
+  background: linear-gradient(135deg, #f0f2f5, #c9ced6);
+  color: #555;
+}
+
+.row-name {
+  font-size: 28rpx;
+  color: #222;
+  font-weight: 500;
+}
+
+.menu-row-right {
+  display: flex;
+  align-items: center;
+}
+
+.row-desc {
+  font-size: 23rpx;
+  color: #aaa;
+  margin-right: 10rpx;
+}
+
+.arrow {
+  font-size: 30rpx;
+  color: #ccc;
+  font-weight: 300;
+  transition: all 0.2s ease;
+}
+
+.menu-row:active .arrow {
+  color: #999;
+  transform: translateX(4rpx);
+}
+
+/* ===== 退出登录 ===== */
+.logout-section {
+  padding: 48rpx 24rpx 20rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 92rpx;
+  background: #fff;
+  color: #e54d42;
+  font-size: 31rpx;
+  font-weight: 600;
+  border: 2rpx solid rgba(229,77,66,0.12);
+  border-radius: 46rpx;
+  box-shadow: 0 4rpx 16rpx rgba(229,77,66,0.08);
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  letter-spacing: 2rpx;
+}
+
+.logout-btn:active {
+  background: #fef2f1;
+  border-color: rgba(229,77,66,0.3);
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(229,77,66,0.12);
+}
+
+/* 底部安全区占位 */
+.bottom-safe {
+  height: 180rpx;
+}

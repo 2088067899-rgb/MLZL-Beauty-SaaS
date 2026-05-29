@@ -1,0 +1,355 @@
+<!-- 优智创美容拓客 - 管理员首页 | 全新商务蓝UI -->
+<view class="page-container">
+
+  <!-- ========== 顶部欢迎区 ========== -->
+  <view class="welcome-header">
+    <view class="header-bg-decoration">
+      <view class="circle circle-1"></view>
+      <view class="circle circle-2"></view>
+      <view class="circle circle-3"></view>
+    </view>
+    <view class="header-content">
+      <view class="greeting-row">
+        <view class="avatar-wrapper">
+          <image class="avatar" src="/images/icon/avatar.png" mode="aspectFill"></image>
+          <view class="online-dot"></view>
+        </view>
+        <view class="greeting-text">
+          <text class="greeting-title">{{greeting}}，管理员</text>
+          <text class="greeting-sub">今日工作愉快 · {{currentTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 核心数据卡片 ========== -->
+  <view class="dashboard-section">
+    <!-- 主数据卡片 - 收款金额 -->
+    <view class="hero-stat-card">
+      <view class="hero-card-inner">
+        <view class="hero-left">
+          <view class="hero-label">
+            <text class="hero-label-text">收款总金额</text>
+            <view class="hero-badge">
+              <text class="badge-icon">📈</text>
+              <text class="badge-text">实时</text>
+            </view>
+          </view>
+          <view class="hero-amount-row">
+            <text class="hero-currency">¥</text>
+            <text class="hero-amount">{{statsData.collectionAmount}}</text>
+          </view>
+          <view class="hero-sub-row">
+            <view class="hero-sub-item">
+              <text class="sub-label">剩余余额</text>
+              <text class="sub-value highlight-blue">¥{{statsData.remainingBalance}}</text>
+            </view>
+            <view class="hero-divider"></view>
+            <view class="hero-sub-item">
+              <text class="sub-label">已提现</text>
+              <text class="sub-value">¥{{statsData.withdrawn}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="hero-right">
+          <view class="hero-chart-icon">
+            <text class="chart-emoji">📊</text>
+          </view>
+        </view>
+      </view>
+      <!-- 底部装饰渐变条 -->
+      <view class="hero-gradient-bar"></view>
+    </view>
+
+    <!-- 四宫格核心指标 -->
+    <view class="metrics-grid">
+      <view class="metric-item">
+        <view class="metric-icon-wrap blue">
+          <text class="metric-emoji">👥</text>
+        </view>
+        <text class="metric-value">{{statsData.participants}}</text>
+        <text class="metric-label">参与人数</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-icon-wrap cyan">
+          <text class="metric-emoji">👁️</text>
+        </view>
+        <text class="metric-value">{{statsData.viewCount}}</text>
+        <text class="metric-label">浏览次数</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-icon-wrap green">
+          <text class="metric-emoji">📦</text>
+        </view>
+        <text class="metric-value">{{statsData.onlineOrders + statsData.offlineOrders}}</text>
+        <text class="metric-label">订单总数</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-icon-wrap orange">
+          <text class="metric-emoji">🔗</text>
+        </view>
+        <text class="metric-value">{{statsData.shareCount}}</text>
+        <text class="metric-label">分享次数</text>
+      </view>
+    </view>
+
+    <!-- 详细数据列表 -->
+    <view class="detail-stats-card">
+      <view class="detail-header">
+        <text class="detail-title">详细数据</text>
+        <view class="detail-arrow"><text>›</text></view>
+      </view>
+      <view class="detail-grid">
+        <view class="detail-cell">
+          <text class="cell-label">线上订单</text>
+          <text class="cell-value">{{statsData.onlineOrders}} <text class="cell-unit">单</text></text>
+        </view>
+        <view class="detail-cell">
+          <text class="cell-label">线下订单</text>
+          <text class="cell-value">{{statsData.offlineOrders}} <text class="cell-unit">单</text></text>
+        </view>
+        <view class="detail-cell">
+          <text class="cell-label">手续费</text>
+          <text class="cell-value warn">¥{{statsData.fee}}</text>
+        </view>
+        <view class="detail-cell">
+          <text class="cell-label">红包金额</text>
+          <text class="cell-value warm">¥{{statsData.redPacketAmount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 快捷操作区 ========== -->
+  <view class="quick-actions-section">
+    <view class="section-header-new">
+      <view class="section-tag"></view>
+      <text class="section-title-text">常用功能</text>
+    </view>
+    <view class="quick-actions-scroll">
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/campaign_list/index">
+        <view class="chip-icon blue-bg">📋</view>
+        <text class="chip-label">全部活动</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToMyOrders">
+        <view class="chip-icon green-bg">🛒</view>
+        <text class="chip-label">全部订单</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/customer-management/index">
+        <view class="chip-icon orange-bg">👤</view>
+        <text class="chip-label">客户管理</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/daily_report/index">
+        <view class="chip-icon purple-bg">📝</view>
+        <text class="chip-label">员工日报</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/staff_activity/index">
+        <view class="chip-icon blue-bg">🔗</view>
+        <text class="chip-label">活动链接</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToBrowseLogs">
+        <view class="chip-icon cyan-bg">🔍</view>
+        <text class="chip-label">浏览记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 功能管理区 ========== -->
+  <view class="function-section-new">
+    <view class="section-header-new">
+      <view class="section-tag blue"></view>
+      <text class="section-title-text">活动管理</text>
+      <text class="section-count">19项</text>
+    </view>
+    <view class="function-grid-new">
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/campaign_list/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/link.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">全部活动</text>
+      </view>
+      <view class="func-item" bindtap="goToMyOrders">
+        <view class="func-icon-box">
+          <image src="/images/menu/order-from.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">全部订单</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/customer-management/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/client.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">客户</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/daily_report/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/daily.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">员工日报</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/statistics/statistics">
+        <view class="func-icon-box">
+          <image src="/images/menu/statistics.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">数据统计</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/report/report">
+        <view class="func-icon-box">
+          <image src="/images/menu/report-forms.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">活动报表</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/ranking/ranking">
+        <view class="func-icon-box">
+          <image src="/images/menu/ranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">员工排名</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/team-ranking/team-ranking">
+        <view class="func-icon-box">
+          <image src="/images/menu/teamranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">团队排名</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/teams/teams">
+        <view class="func-icon-box">
+          <image src="/images/menu/many-people.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">全部团</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/group-individual.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">团长排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/fan-ranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">粉丝排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/ranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">推荐排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/money.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">佣金记录</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/money.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">佣金排行</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/red-packet.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">红包记录</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/voucher.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">核销记录</text>
+      </view>
+       <view class="func-item" bindtap="goToTargetPage" data-url="/pages/staff_activity/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/link.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">活动链接</text>
+      </view>
+       <view class="func-item" bindtap="goToBrowseLogs">
+        <view class="func-icon-box">
+          <image src="/images/menu/browse.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">浏览记录</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/entering.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">录入订单</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/complimentary-order.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">免单订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 活动设置区 ========== -->
+  <view class="function-section-new settings-section">
+    <view class="section-header-new">
+      <view class="section-tag orange"></view>
+      <text class="section-title-text">活动设置</text>
+      <text class="section-count">8项</text>
+    </view>
+    <view class="function-grid-new grid-sm">
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/activity-setting/index">
+        <view class="func-icon-box small">
+          <image src="/images/menu/set.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">基本设置</text>
+      </view>
+      <view class="func-item" bindtap="goToAdminSettings">
+        <view class="func-icon-box small">
+          <image src="/images/menu/authority.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">权限设置</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box small">
+          <image src="/images/menu/staff-management.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">员工管理</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box small">
+          <image src="/images/menu/team-management.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">团队管理</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/operation-log/operation-log">
+        <view class="func-icon-box small">
+          <image src="/images/menu/log.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">操作日志</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box small">
+          <image src="/images/menu/pc.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">PC投屏</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box small">
+          <image src="/images/menu/mobile-phone.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">手机投屏</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box small">
+          <image src="/images/menu/derive.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">导出数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全占位 -->
+  <view style="height: 180rpx;"></view>
+<!-- 测试按钮 -->
+<view class="test-float-btn" bindtap="goTestPay">
+  <text>测试返现</text>
+</view>
+</view>
+
+<custom-tab-bar></custom-tab-bar>

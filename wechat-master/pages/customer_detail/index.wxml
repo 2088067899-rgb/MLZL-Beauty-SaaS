@@ -1,0 +1,108 @@
+<view class="page-container">
+  <!-- 加载状态 -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:if="{{!loading && customer}}">
+    <!-- 客户信息卡片 -->
+    <view class="customer-card">
+      <view class="customer-header">
+        <view class="customer-avatar">
+          <image src="{{customer.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="customer-info">
+          <view class="customer-name-row">
+            <text class="customer-name">{{customer.nickname}}</text>
+            <view class="vip-tag" wx:if="{{customer.order_count > 0}}">VIP客户</view>
+          </view>
+          <view class="customer-phone-row">
+            <text class="phone-text">{{customer.phone || '未绑定手机'}}</text>
+            <view class="phone-actions">
+              <text class="action-btn" bindtap="callPhone" wx:if="{{customer.phone}}">📞</text>
+              <text class="action-btn" bindtap="copyPhone" wx:if="{{customer.phone}}">📋</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="stats-value">{{customer.order_count}}</text>
+        <text class="stats-label">订单数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value price">¥{{customer.total_amount}}</text>
+        <text class="stats-label">消费金额</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value">{{customer.browse_count}}</text>
+        <text class="stats-label">浏览次数</text>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="section-title">基本信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">用户ID</text>
+          <text class="info-value">{{customer.username || '--'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">注册时间</text>
+          <text class="info-value">{{customer.created_at}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">最后登录</text>
+          <text class="info-value">{{customer.last_login_at || '--'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单记录 -->
+    <view class="orders-section">
+      <view class="section-title">订单记录</view>
+      <view class="order-list" wx:if="{{orders.length > 0}}">
+        <view class="order-item" wx:for="{{orders}}" wx:key="id">
+          <view class="order-left">
+            <text class="order-no">{{item.order_no}}</text>
+            <text class="order-time">{{item.created_at}}</text>
+          </view>
+          <view class="order-right">
+            <text class="order-amount">¥{{item.amount}}</text>
+            <view class="order-status {{item.statusClass}}">
+              <text>{{item.statusText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-hint" wx:if="{{orders.length === 0}}">
+        <text>暂无订单记录</text>
+      </view>
+    </view>
+
+    <!-- 浏览记录 -->
+    <view class="browse-section">
+      <view class="section-title">最近浏览</view>
+      <view class="browse-list" wx:if="{{recentBrowses.length > 0}}">
+        <view class="browse-item" wx:for="{{recentBrowses}}" wx:key="id">
+          <view class="browse-left">
+            <text class="browse-action">{{item.actionText}}</text>
+            <text class="browse-title">{{item.target_title || '--'}}</text>
+          </view>
+          <text class="browse-time">{{item.created_at}}</text>
+        </view>
+      </view>
+      <view class="empty-hint" wx:if="{{recentBrowses.length === 0}}">
+        <text>暂无浏览记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

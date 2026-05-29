@@ -1,0 +1,45 @@
+{
+  "miniprogramRoot": "wechat-master/",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "urlCheck": false,
+    "bigPackageSizeSupport": true
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "wechat-main"
+      },
+      {
+        "type": "folder",
+        "value": "miniprogram"
+      },
+      {
+        "type": "folder",
+        "value": "frontend"
+      },
+      {
+        "type": "folder",
+        "value": "后台管理系统"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wx8735bf231fc2e211",
+  "editorSetting": {}
+}

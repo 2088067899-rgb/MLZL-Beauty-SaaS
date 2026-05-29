@@ -1,0 +1,148 @@
+/* ============================================================
+   商务蓝主题 — 活动列表（管理员）
+   色彩: #1B5AC1 主蓝 / #3B82F6 辅助 / #f0f5fb 底色
+   ============================================================ */
+
+page {
+  background: #f0f5fb;
+  min-height: 100vh;
+}
+
+.page-container { padding: 24rpx; }
+
+/* ===== 页面标题区域 ===== */
+.section-header {
+  display: flex; align-items: center;
+  background: linear-gradient(135deg, #EEF2FF 0%, #DBEAFE 100%);
+  padding: 26rpx 28rpx;
+  border-radius: 22rpx 22rpx 0 0; margin-bottom: 0;
+}
+
+.title-line {
+  width: 8rpx; height: 34rpx;
+  background: linear-gradient(180deg, #3B82F6, #1B5AC1);
+  border-radius: 4rpx; margin-right: 16rpx;
+}
+
+.page-title { font-size: 33rpx; font-weight: 800; color: #1B5AC1; }
+.campaign-count { font-size: 27rpx; color: #5C6878; margin-left: auto; font-weight: 600; }
+
+/* ===== 筛选区域 ===== */
+.filter-section {
+  background: #fff; padding: 24rpx 28rpx;
+  border-bottom: 2rpx solid #EFF6FF;
+}
+
+.filter-row { display: flex; align-items: center; gap: 16rpx; }
+
+.filter-select {
+  flex: 1; height: 76rpx; padding: 0 22rpx;
+  border: 2rpx solid #E2E8F0; border-radius: 18rpx;
+  font-size: 27rpx; color: #1A2332; background: #F8FAFC;
+  transition: border-color .3s;
+}
+.filter-select:focus { border-color: #3B82F6; box-shadow: 0 0 0 4rpx rgba(59,130,246,.08); }
+
+.btn-refresh {
+  display: flex; align-items: center; gap: 8rpx;
+  padding: 0 26rpx; height: 76rpx;
+  background: linear-gradient(135deg, #1B5AC1, #2563EB);
+  color: #fff; border: none; border-radius: 18rpx;
+  font-size: 27rpx; font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(27,90,193,.25);
+}
+.btn-refresh:active { transform: scale(.97); opacity: .9; }
+.refresh-icon { font-size: 28rpx; }
+
+/* ===== 加载状态 ===== */
+.loading-box {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 120rpx 0;
+  background: #fff; border-radius: 0 0 22rpx 22rpx;
+}
+.loading-spinner {
+  width: 56rpx; height: 56rpx;
+  border: 4rpx solid #DBEAFE; border-top-color: #3B82F6;
+  border-radius: 50%; animation: spin .9s linear infinite; margin-bottom: 20rpx;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 27rpx; color: #8898AA; }
+
+/* ===== 活动列表 ===== */
+.campaign-list {
+  background: #fff; border-radius: 0 0 22rpx 22rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 4rpx 20rpx rgba(27,90,193,.06);
+}
+
+.campaign-card {
+  border: 2rpx solid #F1F5F9; border-radius: 18rpx;
+  padding: 26rpx; margin-bottom: 20rpx; background: #fff;
+  transition: all .3s ease;
+}
+.campaign-card:last-child { margin-bottom: 0; }
+.campaign-card:active { transform: scale(.99); box-shadow: 0 2rpx 12rpx rgba(27,90,193,.08); }
+
+.campaign-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 18rpx;
+}
+.campaign-info { flex: 1; }
+
+.campaign-title {
+  font-size: 30rpx; font-weight: 700; color: #1A2332;
+  margin-bottom: 8rpx; display: block; line-height: 1.35;
+}
+.campaign-id { font-size: 23rpx; color: #94A3B8; font-family: monospace; }
+
+/* 状态标签 */
+.status-tag {
+  padding: 7rpx 18rpx; border-radius: 14rpx;
+  font-size: 22rpx; font-weight: 600; flex-shrink: 0;
+}
+.status-tag.active   { background: #D1FAE5; color: #059669; }
+.status-tag.ended    { background: #FEE2E2; color: #DC2626; }
+.status-tag.paused   { background: #FEF3C7; color: #D97706; }
+.status-tag.draft    { background: #F1F5F9; color: #94A3B8; }
+.status-tag.pending  { background: #DBEAFE; color: #2563EB; }
+
+/* 活动详情 */
+.campaign-details { margin-bottom: 20rpx; }
+.detail-row { display: flex; margin-bottom: 14rpx; }
+.detail-row:last-child { margin-bottom: 0; }
+.detail-item { flex: 1; }
+.detail-label { font-size: 23rpx; color: #8898AA; margin-bottom: 4rpx; display: block; }
+.detail-value { font-size: 27rpx; color: #1A2332; font-weight: 600; }
+.detail-value.price { color: #EF4444; font-weight: 800; }
+
+/* 操作按钮 */
+.campaign-actions { display: flex; gap: 12rpx; flex-wrap: wrap; }
+
+.btn-action {
+  display: flex; align-items: center; gap: 6rpx;
+  padding: 10rpx 20rpx; border-radius: 14rpx;
+  font-size: 23rpx; font-weight: 600; border: 2rpx solid; background: #fff;
+  transition: all .25s;
+}
+.btn-action:active { transform: scale(.95); }
+
+.btn-view      { border-color: #3B82F6; color: #3B82F6; }
+.btn-view:active      { background: #3B82F6; color: #fff; }
+.btn-end       { border-color: #EF4444; color: #EF4444; }
+.btn-end:active       { background: #EF4444; color: #fff; }
+.btn-activate  { border-color: #059669; color: #059669; }
+.btn-activate:active  { background: #059669; color: #fff; }
+.btn-pause     { border-color: #D97706; color: #D97706; }
+.btn-pause:active     { background: #D97706; color: #fff; }
+
+.action-icon { font-size: 23rpx; }
+
+/* 空状态 */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 120rpx 0;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; opacity: .4; }
+.empty-text { font-size: 28rpx; color: #94A3B8; }
+
+.bottom-safe { height: 160rpx; }

@@ -1,0 +1,127 @@
+<view class="my-container">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="header-bg"></view>
+    <view class="user-info-section">
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="vip-badge" wx:if="{{userInfo.vip}}">VIP</view>
+      </view>
+      <view class="user-detail">
+        <view class="nickname">{{userInfo.nickname || '未设置昵称'}}</view>
+        <view class="user-id">账号：{{userInfo.username || '-'}}</view>
+      </view>
+      <view class="edit-btn" bindtap="handleEditProfile">
+        <text class="edit-icon">✎</text>
+      </view>
+    </view>
+    <!-- 统计数据 -->
+    <view class="stats-row">
+      <view class="stats-item">
+        <view class="stats-num">{{stats.balance || '0.00'}}</view>
+        <view class="stats-label">余额(元)</view>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <view class="stats-num">{{stats.commission || '0.00'}}</view>
+        <view class="stats-label">佣金(元)</view>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <view class="stats-num">{{stats.points || '0'}}</view>
+        <view class="stats-label">积分</view>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <view class="stats-num">{{stats.coupons || '0'}}</view>
+        <view class="stats-label">优惠券</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动专属邀请码区域 -->
+  <view class="invite-code-section" wx:if="{{inviteCode}}">
+    <view class="invite-code-header">
+      <text class="invite-code-title">我的活动专属邀请码</text>
+      <text class="invite-code-tip">分享给好友，好友下单可获得返现</text>
+    </view>
+    <view class="invite-code-box">
+      <text class="invite-code-value">{{inviteCode}}</text>
+      <button class="copy-code-btn" bindtap="copyInviteCode" data-code="{{inviteCode}}">复制</button>
+    </view>
+    <view class="rebate-info">
+      <text class="rebate-text">当前返现余额：¥{{rebateBalance || '0.00'}}</text>
+    </view>
+  </view>
+  <view class="invite-code-loading" wx:if="{{loadingInviteCode}}">
+    <text>加载邀请码中...</text>
+  </view>
+
+  <!-- 功能菜单区域 -->
+  <view class="menu-section">
+    <!-- 常用功能 -->
+    <view class="menu-group">
+      <view class="group-title">常用功能</view>
+      <view class="menu-list">
+        <view class="menu-row" bindtap="handleMenuTap" data-type="wallet">
+          <view class="menu-row-left">
+            <view class="row-icon wallet">💰</view>
+            <text class="row-name">我的钱包</text>
+          </view>
+          <view class="menu-row-right">
+            <text class="row-desc">余额、佣金、积分</text>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+        <view class="menu-row" bindtap="handleMenuTap" data-type="address">
+          <view class="menu-row-left">
+            <view class="row-icon address">📍</view>
+            <text class="row-name">收货地址</text>
+          </view>
+          <view class="menu-row-right">
+            <text class="arrow">›</text>
+          </view>
+        </view>
+        <view class="menu-row" bindtap="handleMenuTap" data-type="customer">
+          <view class="menu-row-left">
+            <view class="row-icon customer">💬</view>
+            <text class="row-name">联系客服</text>
+          </view>
+          <view class="menu-row-right">
+            <text class="row-desc">在线客服</text>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+        <view class="menu-row" bindtap="handleMenuTap" data-type="feedback">
+          <view class="menu-row-left">
+            <view class="row-icon feedback">📝</view>
+            <text class="row-name">意见反馈</text>
+          </view>
+          <view class="menu-row-right">
+            <text class="arrow">›</text>
+          </view>
+        </view>
+        <view class="menu-row" bindtap="handleMenuTap" data-type="about">
+          <view class="menu-row-left">
+            <view class="row-icon about">ℹ️</view>
+            <text class="row-name">关于我们</text>
+          </view>
+          <view class="menu-row-right">
+            <text class="row-desc">v1.0.0</text>
+            <text class="arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>
+
+<custom-tab-bar></custom-tab-bar>

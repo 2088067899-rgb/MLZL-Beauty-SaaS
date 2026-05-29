@@ -1,0 +1,140 @@
+<view class="container {{template}}">
+  <!-- ============ 公共组件 ============ -->
+  <!-- 1. 公告栏 -->
+  <view class="notice-bar" wx:if="{{noticeText}}">
+    <view class="notice-content" style="animation-duration: {{noticeSpeed}}s;">
+      {{noticeText}}
+    </view>
+  </view>
+
+  <!-- 2. 背景音乐按钮 -->
+  <view class="music-btn {{audioPlaying ? 'playing' : ''}}" wx:if="{{hasMusic}}" bindtap="toggleMusic">
+    <text class="music-icon">{{audioPlaying ? '🔊' : '🔇'}}</text>
+    <text wx:if="{{!audioPlaying}}" class="music-label">点我开启音乐</text>
+  </view>
+
+  <!-- 3. 内部入口按钮 -->  
+  <view class="internal-entry-btn" bindtap="showPasswordModal" wx:if="{{showInternalEntryBtn}}">
+    <text class="lock-icon">🔒</text>
+    <text>内部人员入口</text>
+  </view>
+
+  <!-- ============ 模板一：canvas（背景图+飘浮字幕） ============ -->
+  <block wx:if="{{template === 'canvas'}}">
+    <view class="arc-bg">
+      <view class="arc-top">
+        <image src="{{topImage}}" mode="aspectFill" class="arc-image" wx:if="{{topImage}}"></image>
+      </view>
+    </view>
+    <scroll-view scroll-y class="content-scroll" enable-back-to-top="true">
+      <image src="{{bgImage}}" mode="widthFix" class="bg-image"></image>
+    </scroll-view>
+    <view class="floating-subtitles" wx:if="{{subtitles.length > 0}}">
+      <view wx:for="{{subtitles}}" wx:key="index" class="subtitle-item {{item.animation || 'scroll'}}" style="color:{{item.color || '#FFF'}};font-size:{{item.fontSize || 28}}rpx;animation-duration:{{item.speed || 8}}s;animation-delay:{{item.delay || index * 2}}s;top:{{index * 80 + 60}}rpx;">{{item.text}}</view>
+    </view>
+  </block>
+
+  <!-- ============ 模板二：beauty（结构化详情页） ============ -->
+  <block wx:elif="{{template === 'beauty'}}">
+    <scroll-view scroll-y class="beauty-scroll" refresher-enabled="true" bindrefresherrefresh="onRefresh">
+      <!-- 头部 -->
+      <view class="beauty-header">
+        <text class="store-name">{{merchantName}}</text>
+        <text class="activity-time">{{startTime}} ~ {{endTime}}</text>
+        <view class="countdown" wx:if="{{showCountdown}}">
+          <text class="cd-label">距结束</text>
+          <view class="cd-blocks">
+            <text class="cd-block">{{countdown.days}}</text><text class="cd-colon">天</text>
+            <text class="cd-block">{{countdown.hours}}</text><text class="cd-colon">:</text>
+            <text class="cd-block">{{countdown.minutes}}</text><text class="cd-colon">:</text>
+            <text class="cd-block">{{countdown.seconds}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 优惠信息 -->
+      <view class="price-section-beauty">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{price}}</text>
+        <text class="original-price" wx:if="{{originalPrice > price}}">原价¥{{originalPrice}}</text>
+        <view class="discount-tag" wx:if="{{discount > 0}}">{{discount}}折</view>
+      </view>
+
+      <!-- 项目列表 -->
+      <view class="section">
+        <view class="section-title">活动项目</view>
+        <view wx:for="{{serviceItems}}" wx:key="index" class="service-item">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+          <text class="item-duration">{{item.duration}}</text>
+        </view>
+      </view>
+
+      <!-- 数据统计 -->
+      <view class="section stats-section">
+        <view class="stat-item">
+          <text class="stat-value">{{statistics.views}}</text>
+          <text class="stat-label">人浏览</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{statistics.registrations}}</text>
+          <text class="stat-label">已报名</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value highlight">{{statistics.remaining}}</text>
+          <text class="stat-label">剩余名额</text>
+        </view>
+      </view>
+
+      <!-- 拼团攻略 -->
+      <view class="section" wx:if="{{groupBuyTiers.length > 0}}">
+        <view class="section-title">🎁 拼团攻略</view>
+        <view wx:for="{{groupBuyTiers}}" wx:key="index" class="tier-item">
+          <view class="tier-left">
+            <text class="tier-num">邀{{item.invite_count}}人</text>
+          </view>
+          <view class="tier-right">
+            <text class="tier-reward">{{item.reward}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 店铺信息 -->
+      <view class="section store-section">
+        <view class="store-info-item" bindtap="callPhone">
+          <text>📞 {{merchantPhone}}</text>
+        </view>
+        <view class="store-info-item">
+          <text>📍 {{merchantAddress}}</text>
+        </view>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+
+    <!-- 底部固定操作栏 -->
+    <view class="bottom-bar">
+      <view class="bar-btn share-btn" bindtap="onShare">
+        <text>分享</text>
+      </view>
+      <view class="bar-btn register-btn" bindtap="onRegister">
+        <text>立即报名</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ============ 公共：密码模态框 ============ -->
+  <view class="password-modal" wx:if="{{showPasswordModal}}" catchtap="hidePasswordModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text>内部访问验证</text>
+        <text class="close-btn" bindtap="hidePasswordModal">✕</text>
+      </view>
+      <view class="modal-body">
+        <input type="password" placeholder="请输入密码" class="pwd-input" bindinput="onPasswordInput" value="{{password}}"></input>
+        <view class="error-tip" wx:if="{{errorMessage}}">{{errorMessage}}</view>
+        <button class="submit-btn" bindtap="submitPassword" loading="{{loading}}">确认进入</button>
+      </view>
+    </view>
+  </view>
+</view>

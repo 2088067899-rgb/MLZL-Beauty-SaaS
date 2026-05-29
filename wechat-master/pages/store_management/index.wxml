@@ -1,0 +1,133 @@
+<view class="container">
+  <view class="header">
+    <view class="title">店铺管理</view>
+    <view class="subtitle" wx:if="{{userRole === 'super_admin'}}">
+      当前切换店铺: {{wx.getStorageSync('switchStoreName') || '默认'}}
+    </view>
+  </view>
+
+  <!-- 超级管理员操作按钮 -->
+  <view class="actions" wx:if="{{userRole === 'super_admin'}}">
+    <button class="btn btn-primary" bindtap="onShowCreate">新建店铺</button>
+    <button class="btn btn-warn" bindtap="onClearSwitch" wx:if="{{wx.getStorageSync('switchStoreId')}}">恢复默认店铺</button>
+  </view>
+
+  <!-- 店铺列表 -->
+  <view class="store-list" wx:if="{{!loading}}">
+    <view class="empty" wx:if="{{stores.length === 0}}">
+      <text>暂无店铺数据</text>
+    </view>
+
+    <view class="store-card" wx:for="{{stores}}" wx:key="id">
+      <view class="store-info">
+        <view class="store-name">{{item.name}}</view>
+        <view class="store-detail" wx:if="{{item.phone}}">电话: {{item.phone}}</view>
+        <view class="store-detail" wx:if="{{item.address}}">地址: {{item.address}}</view>
+        <view class="store-detail" wx:if="{{item.desc}}">{{item.description}}</view>
+        <view class="store-status {{item.status === 'active' ? 'active' : 'inactive'}}">
+          {{item.status === 'active' ? '营业中' : '已停用'}}
+        </view>
+      </view>
+
+      <view class="store-actions" wx:if="{{userRole === 'super_admin'}}">
+        <button class="btn-sm btn-outline" bindtap="onSwitchStore" data-id="{{item.id}}" data-name="{{item.name}}">切换查看</button>
+        <button class="btn-sm btn-outline" bindtap="onViewStats" data-id="{{item.id}}" data-name="{{item.name}}">统计</button>
+        <button class="btn-sm btn-outline" bindtap="onViewUsers" data-id="{{item.id}}" data-name="{{item.name}}">用户</button>
+        <button class="btn-sm btn-outline" bindtap="onShowEdit" data-id="{{item.id}}">编辑</button>
+        <button class="btn-sm btn-outline" bindtap="onShowAssign" data-id="{{item.id}}" data-name="{{item.name}}">分配用户</button>
+        <button class="btn-sm btn-danger" bindtap="onDeleteStore" data-id="{{item.id}}" data-name="{{item.name}}">停用</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 创建店铺弹窗 -->
+<view class="modal" wx:if="{{showCreate}}">
+  <view class="modal-content">
+    <view class="modal-title">新建店铺</view>
+    <input class="input" placeholder="店铺名称" value="{{createForm.name}}" bindinput="onCreateNameInput" />
+    <input class="input" placeholder="店铺电话" value="{{createForm.phone}}" bindinput="onCreatePhoneInput" />
+    <input class="input" placeholder="店铺地址" value="{{createForm.address}}" bindinput="onCreateAddressInput" />
+    <input class="input" placeholder="店铺简介" value="{{createForm.description}}" bindinput="onCreateDescInput" />
+    <view class="modal-btns">
+      <button class="btn btn-cancel" bindtap="hideCreate">取消</button>
+      <button class="btn btn-primary" bindtap="onConfirmCreate">确认创建</button>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑店铺弹窗 -->
+<view class="modal" wx:if="{{showEdit}}">
+  <view class="modal-content">
+    <view class="modal-title">编辑店铺</view>
+    <input class="input" placeholder="店铺名称" value="{{editForm.name}}" bindinput="onEditNameInput" />
+    <input class="input" placeholder="店铺电话" value="{{editForm.phone}}" bindinput="onEditPhoneInput" />
+    <input class="input" placeholder="店铺地址" value="{{editForm.address}}" bindinput="onEditAddressInput" />
+    <input class="input" placeholder="店铺简介" value="{{editForm.description}}" bindinput="onEditDescInput" />
+    <view class="modal-btns">
+      <button class="btn btn-cancel" bindtap="hideEdit">取消</button>
+      <button class="btn btn-primary" bindtap="onConfirmEdit">确认修改</button>
+    </view>
+  </view>
+</view>
+
+<!-- 分配用户弹窗 -->
+<view class="modal" wx:if="{{showAssign}}">
+  <view class="modal-content">
+    <view class="modal-title">分配用户 - {{assignStoreName}}</view>
+    <input class="input" placeholder="请输入用户ID" value="{{assignUserId}}" bindinput="onAssignUserIdInput" />
+    <view class="modal-btns">
+      <button class="btn btn-cancel" bindtap="hideAssign">取消</button>
+      <button class="btn btn-primary" bindtap="onConfirmAssign">确认分配</button>
+    </view>
+  </view>
+</view>
+
+<!-- 统计弹窗 -->
+<view class="modal" wx:if="{{showStats}}">
+  <view class="modal-content">
+    <view class="modal-title">{{statsStoreName}} - 数据统计</view>
+    <view class="stats-grid" wx:if="{{storeStats}}">
+      <view class="stat-item">
+        <view class="stat-value">{{storeStats.user_count || 0}}</view>
+        <view class="stat-label">用户数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{storeStats.campaign_count || 0}}</view>
+        <view class="stat-label">活动数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{storeStats.order_count || 0}}</view>
+        <view class="stat-label">订单数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">¥{{storeStats.total_amount || '0.00'}}</view>
+        <view class="stat-label">交易总额</view>
+      </view>
+    </view>
+    <view class="modal-btns">
+      <button class="btn btn-cancel" bindtap="hideStats">关闭</button>
+    </view>
+  </view>
+</view>
+
+<!-- 用户列表弹窗 -->
+<view class="modal" wx:if="{{showUsers}}">
+  <view class="modal-content">
+    <view class="modal-title">{{currentStoreName}} - 用户列表</view>
+    <scroll-view scroll-y class="user-list">
+      <view class="user-item" wx:for="{{storeUsers}}" wx:key="id">
+        <view class="user-name">{{item.nickname || item.username}}</view>
+        <view class="user-info">{{item.phone || ''}} | {{item.role}}</view>
+      </view>
+      <view wx:if="{{storeUsers.length === 0}}" class="empty">暂无用户</view>
+    </scroll-view>
+    <view class="modal-btns">
+      <button class="btn btn-cancel" bindtap="hideUsers">关闭</button>
+    </view>
+  </view>
+</view>

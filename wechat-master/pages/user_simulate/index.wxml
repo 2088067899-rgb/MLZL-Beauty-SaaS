@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="header">
+    <text class="title">用户参与模拟</text>
+    <text class="desc">模拟用户点击分享链接并参加活动的完整流程</text>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign}}">
+    <view class="section-title">当前活动</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">活动标题</text>
+        <text class="info-value">{{selectedCampaign.title}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">活动价格</text>
+        <text class="info-value price">¥{{selectedCampaign.budget || 0}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">员工专属码</text>
+        <text class="info-value code">{{inviteCode}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign && !result}}">
+    <view class="section-title">模拟流程</view>
+    <view class="simulate-steps">
+      <view class="step {{step >= 1 ? 'active' : ''}}">
+        <view class="step-num {{step >= 1 ? 'active' : ''}}">1</view>
+        <view class="step-content">
+          <text class="step-title">用户点击分享链接</text>
+          <text class="step-desc">链接带员工专属码参数</text>
+        </view>
+        <view class="step-status" wx:if="{{step >= 1}}">✓</view>
+      </view>
+      <view class="step {{step >= 2 ? 'active' : ''}}">
+        <view class="step-num {{step >= 2 ? 'active' : ''}}">2</view>
+        <view class="step-content">
+          <text class="step-title">用户确认参加活动</text>
+          <text class="step-desc">创建订单并绑定专属码</text>
+        </view>
+        <view class="step-status" wx:if="{{step >= 2}}">✓</view>
+      </view>
+      <view class="step {{step >= 3 ? 'active' : ''}}">
+        <view class="step-num {{step >= 3 ? 'active' : ''}}">3</view>
+        <view class="step-content">
+          <text class="step-title">用户完成支付</text>
+          <text class="step-desc">订单关联到员工</text>
+        </view>
+        <view class="step-status" wx:if="{{step >= 3}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-group" wx:if="{{selectedCampaign && !result}}">
+    <button class="btn primary" bindtap="simulateUserJoin" disabled="{{simulating}}">
+      {{simulating ? '模拟中...' : '开始模拟用户参与'}}
+    </button>
+  </view>
+
+  <view class="loading-section" wx:if="{{simulating}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">
+      {{step === 1 ? '模拟用户点击分享链接...' : 
+        step === 2 ? '模拟用户参加活动...' : 
+        step === 3 ? '模拟支付中...' : '处理中...'}}
+    </text>
+  </view>
+
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-icon">🎉</view>
+    <view class="result-title">模拟成功！</view>
+    <view class="result-subtitle">订单已成功关联到员工专属码</view>
+    
+    <view class="result-content">
+      <view class="result-row">
+        <text class="result-label">订单号</text>
+        <text class="result-value">{{result.order_no}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">订单状态</text>
+        <text class="result-value status">{{result.status === 'paid' ? '已支付' : result.status}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">关联员工</text>
+        <text class="result-value">{{result.staff_name || '未知员工'}}</text>
+      </view>
+      <view class="result-row">
+        <text class="result-label">专属码</text>
+        <text class="result-value code">{{result.invite_code}}</text>
+      </view>
+    </view>
+    
+    <button class="btn primary" bindtap="resetSimulation">再次模拟</button>
+  </view>
+</view>

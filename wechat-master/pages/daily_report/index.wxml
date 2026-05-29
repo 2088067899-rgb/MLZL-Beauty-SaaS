@@ -1,0 +1,135 @@
+<view class="page-container">
+  <!-- 日期选择区域 -->
+  <view class="date-section">
+    <view class="date-picker">
+      <text class="date-label">选择日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="date-value">
+          <text>{{date}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 汇总统计 -->
+  <view class="summary-section">
+    <view class="summary-header">
+      <text class="summary-title">数据汇总</text>
+      <text class="summary-count">{{totalUsers}} 位员工</text>
+    </view>
+    
+    <view class="summary-grid">
+      <view class="summary-card highlight">
+        <text class="card-value">{{totals.orders}}</text>
+        <text class="card-label">总订单</text>
+      </view>
+      
+      <view class="summary-card success">
+        <text class="card-value">¥{{totals.total_amount}}</text>
+        <text class="card-label">订单金额</text>
+      </view>
+      
+      <view class="summary-card">
+        <text class="card-value">{{totals.shares}}</text>
+        <text class="card-label">分享</text>
+      </view>
+      
+      <view class="summary-card">
+        <text class="card-value">{{totals.views}}</text>
+        <text class="card-label">浏览</text>
+      </view>
+    </view>
+    
+    <view class="summary-detail">
+      <view class="detail-item">
+        <text class="detail-label">已支付订单</text>
+        <text class="detail-value">{{totals.paid_orders}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">推广次数</text>
+        <text class="detail-value">{{totals.promotions}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">成交次数</text>
+        <text class="detail-value">{{totals.deals}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 员工列表 -->
+  <view class="staff-section">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">员工明细</text>
+      <text class="header-count">{{users.length}} 人</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-box" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 员工卡片列表 -->
+    <view class="staff-list" wx:if="{{!loading && users.length > 0}}">
+      <view class="staff-card" wx:for="{{users}}" wx:key="user_id" 
+            bindtap="viewUserDetail" 
+            data-userid="{{item.user_id}}"
+            data-nickname="{{item.nickname}}">
+        <view class="staff-left">
+          <view class="staff-avatar">
+            <text class="avatar-text">{{item.nickname ? item.nickname.charAt(0) : '?'}}</text>
+          </view>
+        </view>
+        
+        <view class="staff-center">
+          <view class="staff-name-row">
+            <text class="staff-name">{{item.nickname}}</text>
+            <text class="staff-phone">{{item.phone || '未绑定'}}</text>
+          </view>
+          <view class="staff-stats-row">
+            <view class="stat-badge">
+              <text class="badge-icon">📦</text>
+              <text class="badge-text">{{item.orders}}单</text>
+            </view>
+            <view class="stat-badge success">
+              <text class="badge-icon">💰</text>
+              <text class="badge-text">¥{{item.total_amount}}</text>
+            </view>
+            <view class="stat-badge">
+              <text class="badge-icon">🔗</text>
+              <text class="badge-text">{{item.shares}}</text>
+            </view>
+            <view class="stat-badge">
+              <text class="badge-icon">👁</text>
+              <text class="badge-text">{{item.views}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="staff-right">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && users.length === 0}}">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无日报数据</text>
+      <text class="empty-hint">请选择日期查看员工日报</text>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-section">
+    <button class="export-btn" bindtap="exportReport" wx:if="{{users.length > 0}}">
+      <text class="export-icon">📤</text>
+      <text>导出日报</text>
+    </button>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

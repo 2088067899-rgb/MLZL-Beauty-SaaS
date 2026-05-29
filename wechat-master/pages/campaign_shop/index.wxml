@@ -1,0 +1,82 @@
+<!--pages/campaign_shop/index.wxml-->
+<view class="page">
+  <!-- 顶部区域 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="header-title">活动商城</text>
+      <text class="header-desc">精选优质活动，限时优惠</text>
+    </view>
+    <!-- 购物车入口 -->
+    <view class="cart-float" bindtap="goToCart">
+      <text class="cart-icon-text">🛒</text>
+      <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content">
+    <!-- 加载状态 -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{campaigns.length === 0 && !loading}}">
+      <view class="empty-icon">📦</view>
+      <text class="empty-title">暂无活动</text>
+      <text class="empty-desc">精彩活动即将上线，敬请期待</text>
+    </view>
+
+    <!-- 活动列表 -->
+    <view class="campaign-list" wx:if="{{campaigns.length > 0}}">
+      <view 
+        class="campaign-card" 
+        wx:for="{{campaigns}}" 
+        wx:key="id" 
+        bindtap="viewDetail" 
+        data-id="{{item.id}}"
+      >
+        <!-- 活动封面 -->
+        <view class="card-cover">
+          <view class="cover-placeholder" wx:if="{{!item.cover_image}}">
+            <text class="placeholder-text">{{item.title}}</text>
+          </view>
+          <image wx:else class="cover-image" src="{{item.cover_image}}" mode="aspectFill"></image>
+          <!-- 折扣标签 -->
+          <view class="discount-tag" wx:if="{{item.discount > 0}}">
+            <text class="discount-text">{{item.discount}}%OFF</text>
+          </view>
+          <!-- 状态标签 -->
+          <view class="status-tag" wx:if="{{item.status === 'active'}}">
+            <text class="status-text">进行中</text>
+          </view>
+        </view>
+        
+        <!-- 活动信息 -->
+        <view class="card-info">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.description || '优质活动，欢迎参与'}}</text>
+          
+          <view class="card-bottom">
+            <view class="price-section">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.priceStr}}</text>
+              <text class="price-original" wx:if="{{item.original_price > item.price}}">¥{{item.originalPriceStr}}</text>
+            </view>
+            <view class="action-section">
+              <text class="sold-count">已售{{item.sold_count || 0}}</text>
+              <view class="buy-btn" catchtap="addToCart" data-index="{{index}}">
+                <text class="buy-text">加入购物车</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

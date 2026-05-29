@@ -1,0 +1,511 @@
+/* ============================================================
+   通用活动页 — 双模板样式
+   配色：深红主题 #5c0011 / #8b1821
+   ============================================================ */
+
+page {
+  height: 100%;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.container {
+  width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 公告栏 ===== */
+.notice-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60rpx;
+  background: linear-gradient(to right, #e53935, #d81b60);
+  color: white;
+  font-size: 24rpx;
+  z-index: 1000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+.notice-content {
+  display: inline-block;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: scroll 15s linear infinite;
+}
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ===== 音乐按钮 ===== */
+.music-btn {
+  position: fixed;
+  z-index: 10;
+  top: 80rpx;
+  right: 24rpx;
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 14rpx 22rpx;
+  border-radius: 40rpx;
+  animation: musicGuideBreathe 2s ease-in-out infinite;
+}
+.music-btn.playing {
+  animation: none;
+  background: rgba(0,0,0,0.3);
+}
+.music-icon {
+  font-size: 36rpx;
+  line-height: 1;
+}
+.music-label {
+  font-size: 22rpx;
+  color: #fff;
+  margin-left: 10rpx;
+}
+@keyframes musicGuideBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* ============================================================
+   模板一：canvas
+   ============================================================ */
+.arc-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 400rpx;
+  overflow: hidden;
+  z-index: 1;
+}
+.arc-top {
+  position: absolute;
+  width: 140%;
+  left: -20%;
+  height: 150%;
+  background: linear-gradient(to bottom, #5c0011, #8b1821);
+  border-radius: 0 0 50% 50%;
+  overflow: hidden;
+}
+.arc-image {
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.content-scroll {
+  position: absolute;
+  top: 60rpx;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 60rpx);
+  z-index: 2;
+  background-color: #f5f5f5;
+}
+.bg-image {
+  width: 100%;
+  display: block;
+  margin-top: 350rpx;
+}
+
+/* 飘浮字幕 */
+.floating-subtitles {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  top: 60rpx;
+  pointer-events: none;
+  overflow: hidden;
+}
+.subtitle-item {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.6);
+  will-change: transform;
+}
+.subtitle-item.scroll {
+  animation-name: subtitleScroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes subtitleScroll {
+  0%   { transform: translateX(100vw); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
+.subtitle-item.fade {
+  animation-name: subtitleFade;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes subtitleFade {
+  0%   { opacity: 0; transform: translateY(20rpx); }
+  20%  { opacity: 1; transform: translateY(0); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20rpx); }
+}
+.subtitle-item.float {
+  animation-name: subtitleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes subtitleFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50%      { transform: translateY(-30rpx); opacity: 1; }
+}
+
+/* ============================================================
+   模板二：beauty
+   ============================================================ */
+.beauty-scroll {
+  position: absolute;
+  top: 60rpx;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 60rpx - 110rpx);
+  z-index: 2;
+  background: #f5f5f5;
+}
+
+/* 头部 */
+.beauty-header {
+  background: linear-gradient(135deg, #5c0011, #8b1821);
+  padding: 40rpx 32rpx;
+  text-align: center;
+}
+.store-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.activity-time {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.7);
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* 倒计时 */
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.cd-label {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12rpx;
+}
+.cd-blocks {
+  display: flex;
+  align-items: center;
+}
+.cd-block {
+  background: rgba(0,0,0,0.3);
+  color: #FDE68A;
+  font-size: 36rpx;
+  font-weight: 700;
+  padding: 8rpx 14rpx;
+  border-radius: 8rpx;
+  min-width: 50rpx;
+  text-align: center;
+  font-family: "DIN Alternate", monospace;
+}
+.cd-colon {
+  color: rgba(255,255,255,0.7);
+  font-size: 24rpx;
+  margin: 0 6rpx;
+  font-weight: 700;
+}
+
+/* 优惠信息 */
+.price-section-beauty {
+  background: #fff;
+  padding: 28rpx 32rpx;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+.price-symbol {
+  font-size: 32rpx;
+  color: #e53935;
+  font-weight: 700;
+}
+.price-value {
+  font-size: 64rpx;
+  color: #e53935;
+  font-weight: 800;
+  margin-right: 16rpx;
+}
+.original-price {
+  font-size: 26rpx;
+  color: #94A3B8;
+  text-decoration: line-through;
+  margin-right: 12rpx;
+}
+.discount-tag {
+  background: linear-gradient(135deg, #e53935, #d81b60);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* Section */
+.section {
+  background: #fff;
+  margin-bottom: 16rpx;
+  padding: 24rpx 32rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1A2332;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+.section-title::before {
+  content: '';
+  width: 7rpx;
+  height: 28rpx;
+  background: linear-gradient(180deg, #e53935, #d81b60);
+  margin-right: 12rpx;
+  border-radius: 4rpx;
+}
+
+/* 服务项目 */
+.service-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F1F5F9;
+}
+.service-item:last-child {
+  border-bottom: none;
+}
+.item-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+.item-price {
+  font-size: 28rpx;
+  color: #e53935;
+  font-weight: 700;
+  margin-right: 24rpx;
+}
+.item-duration {
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+/* 数据统计 */
+.stats-section {
+  display: flex;
+  justify-content: space-around;
+  padding: 28rpx 32rpx;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #1B5AC1;
+  display: block;
+  margin-bottom: 6rpx;
+}
+.stat-value.highlight {
+  color: #e53935;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+/* 拼团阶梯 */
+.tier-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid #F1F5F9;
+}
+.tier-item:last-child { border: none; }
+.tier-left {
+  width: 120rpx;
+  background: linear-gradient(135deg, #5c0011, #8b1821);
+  color: #fff;
+  text-align: center;
+  padding: 10rpx 0;
+  border-radius: 10rpx;
+  margin-right: 24rpx;
+}
+.tier-num { font-size: 24rpx; font-weight: 700; }
+.tier-reward { font-size: 28rpx; color: #333; }
+
+/* 店铺信息 */
+.store-section { padding: 24rpx 32rpx; }
+.store-info-item {
+  padding: 14rpx 0;
+  font-size: 26rpx;
+  color: #555;
+}
+
+/* 底部占位 */
+.bottom-spacer {
+  height: 30rpx;
+}
+
+/* ===== 内部入口按钮 ===== */
+.internal-entry-btn {
+  position: fixed;
+  bottom: 130rpx;
+  right: 24rpx;
+  background: rgba(0,0,0,0.7);
+  padding: 16rpx 24rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  z-index: 999;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.3);
+}
+.internal-entry-btn text {
+  color: #fff;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+}
+.lock-icon { font-size: 30rpx; }
+
+/* ===== 底部固定操作栏 ===== */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110rpx;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+  z-index: 100;
+  gap: 16rpx;
+}
+.bar-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #fff;
+}
+.share-btn {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  box-shadow: 0 6rpx 18rpx rgba(245,158,11,0.3);
+}
+.register-btn {
+  background: linear-gradient(135deg, #5c0011, #8b1821);
+  box-shadow: 0 6rpx 18rpx rgba(92,0,17,0.3);
+}
+
+/* ===== 密码模态框 ===== */
+.password-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.modal-header {
+  padding: 40rpx 30rpx 20rpx;
+  border-bottom: 2rpx solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+.close-btn {
+  font-size: 36rpx;
+  opacity: 0.6;
+  padding: 10rpx;
+}
+.modal-body {
+  padding: 40rpx 30rpx;
+}
+.pwd-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  margin-bottom: 24rpx;
+}
+.pwd-input:focus {
+  border-color: #e53935;
+}
+.error-tip {
+  color: #e53935;
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+.submit-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(to right, #e53935, #d81b60);
+  color: #fff;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  border: none;
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "我的日报",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

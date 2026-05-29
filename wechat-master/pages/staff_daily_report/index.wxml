@@ -1,0 +1,127 @@
+<view class="page-container">
+  <!-- 日期选择区域 -->
+  <view class="date-section">
+    <view class="date-range-picker">
+      <view class="date-item">
+        <text class="date-label">开始日期</text>
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <view class="date-value">
+            <text>{{startDate}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <text class="date-separator">至</text>
+      <view class="date-item">
+        <text class="date-label">结束日期</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+          <view class="date-value">
+            <text>{{endDate}}</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="overview-section">
+    <view class="overview-header">
+      <text class="overview-title">数据概览</text>
+      <text class="overview-date">{{startDate}} 至 {{endDate}}</text>
+    </view>
+    
+    <view class="overview-grid">
+      <view class="overview-card primary">
+        <view class="card-icon">📦</view>
+        <view class="card-content">
+          <text class="card-value">{{statistics.orders}}</text>
+          <text class="card-label">总订单</text>
+        </view>
+      </view>
+      
+      <view class="overview-card success">
+        <view class="card-icon">💰</view>
+        <view class="card-content">
+          <text class="card-value">¥{{statistics.total_amount}}</text>
+          <text class="card-label">订单金额</text>
+        </view>
+      </view>
+      
+      <view class="overview-card warning">
+        <view class="card-icon">✓</view>
+        <view class="card-content">
+          <text class="card-value">{{statistics.paid_orders}}</text>
+          <text class="card-label">已支付</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 互动数据 -->
+  <view class="interaction-section">
+    <view class="section-title">
+      <text>互动数据</text>
+    </view>
+    
+    <view class="interaction-grid">
+      <view class="interaction-item">
+        <view class="interaction-icon">🔗</view>
+        <view class="interaction-content">
+          <text class="interaction-value">{{statistics.shares}}</text>
+          <text class="interaction-label">分享次数</text>
+        </view>
+      </view>
+      
+      <view class="interaction-item">
+        <view class="interaction-icon">👁</view>
+        <view class="interaction-content">
+          <text class="interaction-value">{{statistics.views}}</text>
+          <text class="interaction-label">浏览次数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 转化数据 -->
+  <view class="conversion-section">
+    <view class="section-title">
+      <text>转化数据</text>
+    </view>
+    
+    <view class="conversion-grid">
+      <view class="conversion-item">
+        <view class="conversion-icon">📢</view>
+        <view class="conversion-content">
+          <text class="conversion-value">{{statistics.promotions}}</text>
+          <text class="conversion-label">推广次数</text>
+        </view>
+        <view class="conversion-rate" wx:if="{{statistics.orders > 0}}">
+          <text>{{promotionRate}}%</text>
+        </view>
+      </view>
+      
+      <view class="conversion-item">
+        <view class="conversion-icon">🤝</view>
+        <view class="conversion-content">
+          <text class="conversion-value">{{statistics.deals}}</text>
+          <text class="conversion-label">成交次数</text>
+        </view>
+        <view class="conversion-rate" wx:if="{{statistics.orders > 0}}">
+          <text>{{dealRate}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-section">
+    <button class="export-btn" bindtap="exportReport">
+      <text class="export-icon">📤</text>
+      <text>导出日报</text>
+    </button>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

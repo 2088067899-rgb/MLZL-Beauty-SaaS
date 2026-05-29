@@ -1,0 +1,233 @@
+/* pages/my_settings/index.wxss
+ * 优智创美容拓客 - 我的设置 | 商务蓝主题
+ */
+
+page {
+  background: #f0f5fb;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f0f5fb;
+}
+
+/* ====== 头像区域 ====== */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 24rpx 36rpx;
+  background: linear-gradient(160deg, #1B5AC1 0%, #2563EB 60%, #3B82F6 100%);
+  margin-bottom: 24rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-section::before {
+  content: '';
+  position: absolute;
+  top: -50rpx;
+  right: -40rpx;
+  width: 220rpx;
+  height: 220rpx;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 18rpx;
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  backdrop-filter: blur(12rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8rpx 32rpx rgba(0, 0, 0, 0.15),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+}
+
+.avatar-text {
+  font-size: 58rpx;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8rpx 32rpx rgba(0, 0, 0, 0.15),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+}
+
+.avatar-edit {
+  position: absolute;
+  bottom: 4rpx;
+  right: 2rpx;
+  width: 46rpx;
+  height: 46rpx;
+  background: linear-gradient(135deg, #1B5AC1, #3B82F6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #fff;
+  box-shadow: 0 4rpx 12rpx rgba(27, 90, 193, 0.35);
+}
+
+.edit-icon {
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.avatar-tip {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 2rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ====== 信息列表 ====== */
+.info-card {
+  margin: 0 24rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow:
+    0 4rpx 20rpx rgba(27, 90, 193, 0.06),
+    0 0 0 1rpx rgba(27, 90, 193, 0.02);
+  animation: cardFadeIn 0.45s ease both;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid #f0f4f8;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item:active {
+  background: #f7faff;
+}
+
+.info-item:active .item-icon {
+  transform: scale(0.92);
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.item-icon {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  transition: transform 0.25s ease;
+}
+
+/* 图标渐变背景色 */
+.info-item:nth-child(1) .item-icon { background: linear-gradient(135deg, #e8f0fe, #d6e8fd); }
+.info-item:nth-child(2) .item-icon { background: linear-gradient(135deg, #ecfdf0, #daf1e0); }
+.info-item:nth-child(3) .item-icon { background: linear-gradient(135deg, #fef3e8, #fdd07a); }
+.info-item:nth-child(4) .item-icon { background: linear-gradient(135deg, #f3eaff, #e0d4fd); }
+
+.icon-text {
+  font-size: 26rpx;
+}
+
+.item-label {
+  font-size: 29rpx;
+  color: #1A2332;
+  font-weight: 500;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.item-value {
+  font-size: 27rpx;
+  color: #8898AA;
+}
+
+.item-arrow {
+  font-size: 32rpx;
+  color: #c0cad8;
+  font-weight: 300;
+  transition: all 0.2s ease;
+}
+
+.info-item:active .item-arrow {
+  color: #3B82F6;
+  transform: translateX(4rpx);
+}
+
+/* ====== 提示信息 ====== */
+.tips-section {
+  padding: 32rpx 36rpx 0;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  padding: 18rpx 22rpx;
+  background: #ffffff;
+  border-radius: 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(27, 90, 193, 0.03);
+}
+
+.tip-dot {
+  font-size: 24rpx;
+  color: #3B82F6;
+  font-weight: 700;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #7A8A9C;
+  line-height: 1.5;
+}
+
+/* 底部安全区 */
+.bottom-safe {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

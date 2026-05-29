@@ -1,0 +1,122 @@
+<!--pages/my_balance/index.wxml-->
+<view class="container">
+  <!-- 余额卡片 - 商务蓝渐变头部 -->
+  <view class="balance-header">
+    <view class="balance-card">
+      <view class="balance-glow balance-glow-1"></view>
+      <view class="balance-glow balance-glow-2"></view>
+      <view class="balance-content">
+        <text class="balance-label">我的余额（元）</text>
+        <text class="balance-amount">{{balanceStr}}</text>
+        <view class="balance-stats">
+          <view class="stat-item">
+            <text class="stat-num">{{totalEarningsStr}}</text>
+            <text class="stat-label">累计收入</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-num">{{totalWithdrawnStr}}</text>
+            <text class="stat-label">已提现</text>
+          </view>
+        </view>
+      </view>
+      <view class="withdraw-btn" bindtap="goToWithdraw">
+        <text class="withdraw-btn-text">提现</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab 胶囊切换器 -->
+  <view class="section">
+    <view class="tab-bar">
+      <scroll-view scroll-x class="tab-scroll" show-scrollbar="{{false}}">
+        <view class="tab-inner">
+          <view 
+            class="tab-item {{activeTab === 'redpacket' ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="redpacket"
+          >红包记录</view>
+          <view 
+            class="tab-item {{activeTab === 'commission' ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="commission"
+          >佣金记录</view>
+          <view 
+            class="tab-item {{activeTab === 'withdraw' ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="withdraw"
+          >提现记录</view>
+          <!-- 滑动指示器 -->
+          <view class="tab-indicator" style="left: {{activeTab === 'redpacket' ? '8rpx' : activeTab === 'commission' ? 'calc(33.333% + 4rpx)' : 'calc(66.666% + 0rpx)'}}; width: calc(33.333% - 16rpx);"></view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list">
+    <!-- 红包记录 -->
+    <view wx:if="{{activeTab === 'redpacket'}}">
+      <view class="empty-state" wx:if="{{redpacketList.length === 0}}">
+        <view class="empty-icon-wrap">💰</view>
+        <text class="empty-text">暂无红包记录</text>
+        <text class="empty-sub">推广奖励到账后会显示在这里</text>
+      </view>
+      <view class="record-item" wx:for="{{redpacketList}}" wx:key="id">
+        <view class="record-icon redpacket-record-icon">🧧</view>
+        <view class="record-left">
+          <text class="record-title">{{item.title || '推广奖励红包'}}</text>
+          <text class="record-time">{{item.created_at}}</text>
+        </view>
+        <view class="record-right">
+          <text class="record-amount positive">+{{item.amountStr}}</text>
+          <view class="record-status status-success" wx:if="{{item.status === 'used'}}">已打款</view>
+          <view class="record-status status-pending" wx:else>待打款</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 佣金记录 -->
+    <view wx:if="{{activeTab === 'commission'}}">
+      <view class="empty-state" wx:if="{{commissionList.length === 0}}">
+        <view class="empty-icon-wrap">📊</view>
+        <text class="empty-text">暂无佣金记录</text>
+        <text class="empty-sub">推广活动产生的佣金会显示在这里</text>
+      </view>
+      <view class="record-item" wx:for="{{commissionList}}" wx:key="id">
+        <view class="record-icon commission-record-icon">📈</view>
+        <view class="record-left">
+          <text class="record-title">{{item.campaign_title || '推广佣金'}}</text>
+          <text class="record-time">{{item.created_at}}</text>
+        </view>
+        <view class="record-right">
+          <text class="record-amount positive">+{{item.amountStr}}</text>
+          <view class="record-status status-success" wx:if="{{item.status === 'paid'}}">已打款</view>
+          <view class="record-status status-pending" wx:else>待打款</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提现记录 -->
+    <view wx:if="{{activeTab === 'withdraw'}}">
+      <view class="empty-state" wx:if="{{withdrawList.length === 0}}">
+        <view class="empty-icon-wrap">💸</view>
+        <text class="empty-text">暂无提现记录</text>
+        <text class="empty-sub">申请提现后记录会显示在这里</text>
+      </view>
+      <view class="record-item" wx:for="{{withdrawList}}" wx:key="id">
+        <view class="record-icon withdraw-record-icon">💳</view>
+        <view class="record-left">
+          <text class="record-title">提现到微信</text>
+          <text class="record-time">{{item.created_at}}</text>
+        </view>
+        <view class="record-right">
+          <text class="record-amount negative">-{{item.amountStr}}</text>
+          <view class="record-status status-success" wx:if="{{item.status === 'completed'}}">已完成</view>
+          <view class="record-status status-pending" wx:elif="{{item.status === 'pending'}}">处理中</view>
+          <view class="record-status status-failed" wx:else>已拒绝</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-safe"></view>
+</view>

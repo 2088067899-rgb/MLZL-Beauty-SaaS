@@ -1,0 +1,116 @@
+<view class="container">
+  <view class="header">
+    <view class="title">返现功能测试</view>
+    <view class="sub">输入员工推荐码，选择活动，模拟下单支付</view>
+  </view>
+
+  <!-- 1. 推荐码 -->
+  <view class="card">
+    <view class="card-title">1. 员工推荐码</view>
+    <view class="row">
+      <input class="input flex1" placeholder="请输入员工邀请码（如55ZUGL）" value="{{inviteCode}}" bindinput="onInviteCodeInput" />
+      <button class="btn-sm" bindtap="viewStaffStats">查看数据</button>
+    </view>
+  </view>
+
+  <!-- 员工当前数据 -->
+  <view class="card staff-card" wx:if="{{staffBefore && staffBefore.staff}}">
+    <view class="card-title">员工数据</view>
+    <view class="stats-row">
+      <view class="stat"><text class="s-label">姓名</text><text class="s-value">{{staffBefore.staff.name}}</text></view>
+      <view class="stat"><text class="s-label">返现余额</text><text class="s-value orange">¥{{staffBefore.staff.rebate_balance}}</text></view>
+      <view class="stat"><text class="s-label">佣金累计</text><text class="s-value green">¥{{staffBefore.stats.promotion_reward}}</text></view>
+      <view class="stat"><text class="s-label">订单数</text><text class="s-value">{{staffBefore.stats.order_count}}</text></view>
+    </view>
+  </view>
+
+  <!-- 2. 选择活动 -->
+  <view class="card">
+    <view class="card-title">2. 选择活动</view>
+    <picker mode="selector" range="{{campaigns}}" range-key="title" bindchange="onSelectCampaign">
+      <view class="picker-box">
+        <text>{{selectedCampaignName || '点击选择活动'}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 3. 金额 -->
+  <view class="card">
+    <view class="card-title">3. 订单金额</view>
+    <view class="amount-row">
+      <button class="amount-btn {{amount===50?'active':''}}" data-amount="50" bindtap="setAmount">¥50</button>
+      <button class="amount-btn {{amount===100?'active':''}}" data-amount="100" bindtap="setAmount">¥100</button>
+      <button class="amount-btn {{amount===200?'active':''}}" data-amount="200" bindtap="setAmount">¥200</button>
+      <button class="amount-btn {{amount===500?'active':''}}" data-amount="500" bindtap="setAmount">¥500</button>
+    </view>
+    <view class="custom-amount">
+      <text>自定义：</text>
+      <input class="amount-input" type="digit" value="{{amount}}" bindinput="inputAmount" />
+      <text> 元</text>
+    </view>
+  </view>
+
+  <button class="test-btn" bindtap="startTest" loading="{{loading}}" disabled="{{loading}}">
+    {{loading ? '处理中...' : '开始测试'}}
+  </button>
+
+  <view class="error-box" wx:if="{{error}}">
+    <text>{{error}}</text>
+  </view>
+
+  <!-- 测试结果 -->
+  <view class="result-card" wx:if="{{showResult && result}}">
+    <view class="result-title">测试结果 ✓</view>
+    <view class="result-item">
+      <text class="label">订单号</text><text class="value">{{result.order_no}}</text>
+    </view>
+    <view class="result-item">
+      <text class="label">活动</text><text class="value">{{result.campaign.title}}</text>
+    </view>
+    <view class="result-item">
+      <text class="label">金额</text><text class="value red">¥{{result.amount}}</text>
+    </view>
+    
+    <view class="divider"></view>
+    
+    <view class="result-item" wx:if="{{result.commission.rate}}">
+      <text class="label">佣金（{{result.commission.rate * 100}}%）</text>
+      <text class="value green">¥{{result.commission.reward}}</text>
+    </view>
+    
+    <view wx:for="{{result.rebate.details}}" wx:key="type" class="result-item">
+      <text class="label">返现-{{item.type === 'inviter' ? '邀请人' : '用户'}}（{{item.rate * 100}}%）</text>
+      <text class="value orange">¥{{item.amount}}</text>
+    </view>
+
+    <view class="divider"></view>
+    
+    <view class="result-item">
+      <text class="label bold">员工合计获得</text>
+      <text class="value red bold">¥{{result.summary.total_to_staff}}</text>
+    </view>
+    <view class="result-item">
+      <text class="label bold">客户返现</text>
+      <text class="value orange bold">¥{{result.summary.total_to_customer}}</text>
+    </view>
+
+    <view class="divider"></view>
+    <view class="section-title">员工数据变化</view>
+    <view class="compare-row">
+      <view class="compare-col">
+        <text class="c-title">测试前</text>
+        <text class="c-val">余额 ¥{{result.staff_before.rebate_balance}}</text>
+        <text class="c-val">佣金 ¥{{result.staff_before.promotion_reward}}</text>
+        <text class="c-val">订单 {{result.staff_before.order_count}}</text>
+      </view>
+      <text class="c-arrow">→</text>
+      <view class="compare-col">
+        <text class="c-title">测试后</text>
+        <text class="c-val green">余额 ¥{{result.staff_after.rebate_balance}}</text>
+        <text class="c-val green">佣金 ¥{{result.staff_after.promotion_reward}}</text>
+        <text class="c-val green">订单 {{result.staff_after.order_count}}</text>
+      </view>
+    </view>
+  </view>
+</view>

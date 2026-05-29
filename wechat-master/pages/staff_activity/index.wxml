@@ -1,0 +1,67 @@
+<view class="page-container">
+  <!-- 员工专属码提示 -->
+  <view class="invite-code-banner" wx:if="{{staffInviteCode}}">
+    <view class="banner-content">
+      <view class="banner-left">
+        <text class="banner-icon">🎁</text>
+        <view class="banner-info">
+          <text class="banner-title">您的专属邀请码</text>
+          <text class="banner-desc">客户使用此码参加活动，您可获得返现</text>
+        </view>
+      </view>
+      <view class="banner-code">{{staffInviteCode}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">选择活动</view>
+    <picker bindchange="onCampaignChange" value="{{pickerIndex}}" range="{{campaignList}}" range-key="title">
+      <view class="picker-row">
+        <text>{{selectedCampaign ? selectedCampaign.title : '请选择要分享的活动'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign}}">
+    <view class="section-title">活动信息</view>
+    <view class="info-row">
+      <text class="info-label">活动标题</text>
+      <text class="info-value">{{selectedCampaign.title}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">商家名称</text>
+      <text class="info-value">{{selectedCampaign.merchant_name || '-'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">商家电话</text>
+      <text class="info-value">{{selectedCampaign.merchant_phone || '-'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">商家地址</text>
+      <text class="info-value">{{selectedCampaign.merchant_address || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign && staffInviteCode}}">
+    <view class="section-title">分享推广</view>
+    <view class="share-tip">
+      <text>分享后，客户参加活动时邀请码将自动填充</text>
+    </view>
+    <view class="share-btn-container">
+      <button class="share-btn" bindtap="copyLink">📋 复制分享内容</button>
+      <button class="share-btn primary" open-type="share">📱 分享到微信</button>
+      <button class="share-btn simulate-btn" bindtap="goToUserSimulate">👤 用户模拟</button>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign && !staffInviteCode}}">
+    <view class="share-tip warning">
+      <text>正在加载您的专属邀请码...</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

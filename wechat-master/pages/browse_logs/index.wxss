@@ -1,0 +1,133 @@
+/* ============================================================
+   商务蓝主题 — 浏览记录
+   色彩: #1B5AC1 主蓝 / #3B82F6 辅助 / #f0f5fb 底色
+   ============================================================ */
+
+page {
+  background: #f0f5fb;
+  min-height: 100vh;
+}
+
+.page {
+  display: flex; flex-direction: column;
+  height: 100vh; background: #f0f5fb;
+}
+
+/* ===== 顶部区域（深蓝渐变）===== */
+.header {
+  position: relative;
+  background: linear-gradient(180deg, #0D2B5E 0%, #1B5AC1 40%, #2563EB 70%, #1E40AF 100%);
+  padding: 80rpx 32rpx 50rpx;
+  border-radius: 0 0 48rpx 48rpx; overflow: hidden;
+}
+
+.header-bg {
+  position: absolute; top: -80rpx; right: -60rpx;
+  width: 280rpx; height: 280rpx;
+  background: rgba(255,255,255,.07); border-radius: 50%;
+}
+
+.header-bg-circle {
+  position: absolute; border-radius: 50%;
+}
+.header-bg-circle-1 {
+  width: 160rpx; height: 160rpx;
+  background: rgba(59,130,246,.12); top: 60rpx; right: 30rpx;
+}
+.header-bg-circle-2 {
+  width: 100rpx; height: 100rpx;
+  background: rgba(96,165,250,.15); bottom: -20rpx; left: 60rpx;
+}
+
+.header-content {
+  position: relative; display: flex; align-items: baseline;
+  gap: 16rpx; z-index: 1;
+}
+.header-title { font-size: 40rpx; font-weight: 700; color: #FFF; letter-spacing: 2rpx; }
+.header-count { font-size: 24rpx; color: rgba(255,255,255,.75); }
+
+/* ===== 统计卡片 ===== */
+.stats-cards { display: flex; padding: 24rpx 24rpx 0; gap: 14rpx; }
+
+.stat-card {
+  flex: 1; background: #fff; border-radius: 18rpx;
+  padding: 20rpx; display: flex; flex-direction: column;
+  align-items: center; box-shadow: 0 4rpx 14rpx rgba(27,90,193,.06);
+}
+.stat-card-value {
+  font-size: 38rpx; font-weight: 800; color: #1B5AC1;
+  font-family: "DIN Alternate", sans-serif;
+}
+.stat-card-value.today { color: #059669; }
+.stat-card-label { font-size: 22rpx; color: #8898AA; margin-top: 4rpx; }
+
+/* ===== 内容区域 ===== */
+.content { flex: 1; height: 0; padding: 16rpx 0; }
+
+/* 加载状态 */
+.loading-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 160rpx 0 80rpx;
+}
+.loading-spinner {
+  width: 56rpx; height: 56rpx;
+  border: 4rpx solid rgba(27,90,193,.15);
+  border-top-color: #1B5AC1;
+  border-radius: 50%; animation: spin .9s linear infinite; margin-bottom: 24rpx;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 26rpx; color: #8898AA; }
+
+/* 空状态 */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 180rpx 0 80rpx;
+}
+.empty-icon { font-size: 110rpx; margin-bottom: 32rpx; opacity: .35; }
+.empty-title { font-size: 32rpx; font-weight: 700; color: #1A2332; margin-bottom: 12rpx; }
+.empty-desc { font-size: 26rpx; color: #94A3B8; }
+
+/* ===== 记录列表 ===== */
+.log-list { padding: 0 24rpx; display: flex; flex-direction: column; gap: 18rpx; }
+
+.log-item {
+  background: #fff; border-radius: 20rpx; padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(27,90,193,.06);
+  transition: all .25s ease;
+}
+.log-item:active { transform: scale(.98); box-shadow: 0 2rpx 8rpx rgba(27,90,193,.08); }
+
+.log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+
+.log-action {
+  padding: 7rpx 18rpx; border-radius: 14rpx; font-size: 22rpx; font-weight: 600;
+}
+.log-action.view        { background: #DBEAFE; color: #2563EB; }
+.log-action.click       { background: #D1FAE5; color: #059669; }
+.log-action.share       { background: #FEF3C7; color: #D97706; }
+.log-action.participate { background: #F3E8FF; color: #9333EA; }
+.log-action.purchase    { background: #FEE2E2; color: #DC2626; }
+
+.log-time { font-size: 22rpx; color: #94A3B8; }
+
+.log-body { display: flex; flex-direction: column; gap: 12rpx; }
+
+.log-user { display: flex; align-items: center; gap: 12rpx; }
+.user-avatar { width: 58rpx; height: 58rpx; border-radius: 50%; }
+.user-avatar-placeholder {
+  width: 58rpx; height: 58rpx; border-radius: 50%;
+  background: linear-gradient(135deg, #EEF2FF, #DBEAFE);
+  display: flex; align-items: center; justify-content: center; font-size: 26rpx;
+}
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-size: 26rpx; color: #1A2332; font-weight: 600; }
+.user-phone { font-size: 22rpx; color: #94A3B8; }
+
+.log-target {
+  display: flex; align-items: center; padding-top: 14rpx;
+  border-top: 2rpx solid #F1F5F9;
+}
+.target-label { font-size: 24rpx; color: #94A3B8; }
+.target-title { font-size: 26rpx; color: #1A2332; font-weight: 600; }
+
+.bottom-safe { height: calc(40rpx + env(safe-area-inset-bottom)); }

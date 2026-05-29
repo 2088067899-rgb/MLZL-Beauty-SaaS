@@ -1,0 +1,384 @@
+/* pages/my_balance/index.wxss */
+/* ===== 商务蓝色主题 - 我的余额页 ===== */
+
+page {
+  background: #f0f5fb;
+  min-height: 100vh;
+}
+
+/* ========== 容器 ========== */
+.container {
+  background: #f0f5fb;
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  width: 750rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 自定义导航栏 ========== */
+.custom-navbar {
+  background: linear-gradient(135deg, #0D2B5E, #1B5AC1, #2563EB);
+}
+
+.status-bar {
+  height: env(safe-area-inset-top);
+  width: 100%;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 32rpx 30rpx;
+  position: relative;
+}
+
+.nav-back {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: white;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: white;
+}
+
+.nav-right {
+  min-width: 60rpx;
+}
+
+.withdraw-btn-nav-text {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.9);
+}
+
+/* ========== 余额头部区域 ========== */
+.balance-header {
+  margin: -2rpx 24rpx 0;
+  border-radius: 0 0 28rpx 28rpx;
+  overflow: hidden;
+}
+
+/* 余额卡片 - 商务蓝渐变 */
+.balance-card {
+  position: relative;
+  background: linear-gradient(145deg, #0D2B5E, #1B5AC1 40%, #2563EB 80%, #3B82F6);
+  border-radius: 28rpx;
+  overflow: hidden;
+  padding: 48rpx 32rpx 56rpx;
+  box-shadow: 0 16rpx 48rpx rgba(27,90,193,0.35);
+}
+
+/* 装饰光晕 */
+.balance-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.balance-glow-1 {
+  width: 400rpx;
+  height: 400rpx;
+  background: radial-gradient(circle, rgba(96,165,250,0.18) 0%, transparent 70%);
+  top: -160rpx;
+  right: -120rpx;
+}
+
+.balance-glow-2 {
+  width: 280rpx;
+  height: 280rpx;
+  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+  bottom: -80rpx;
+  left: -60rpx;
+}
+
+.balance-content {
+  position: relative;
+  z-index: 1;
+}
+
+.balance-label {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 12rpx;
+  display: block;
+  letter-spacing: 1rpx;
+}
+
+.balance-amount {
+  font-size: 76rpx;
+  color: #fff;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 36rpx;
+  text-shadow: 0 4rpx 20rpx rgba(0,0,0,0.15);
+  letter-spacing: 2rpx;
+}
+
+/* 统计区域 */
+.balance-stats {
+  display: flex;
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(10rpx);
+  border-radius: 20rpx;
+  padding: 26rpx 20rpx;
+  gap: 8rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 33rpx;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 1rpx;
+}
+
+.stat-divider {
+  width: 2rpx;
+  background: rgba(255,255,255,0.25);
+  align-self: stretch;
+  margin: 4rpx 0;
+}
+
+/* 提现按钮 */
+.withdraw-btn {
+  position: absolute;
+  top: 42rpx;
+  right: 30rpx;
+  z-index: 2;
+  background: rgba(255,255,255,0.95);
+  color: #1B5AC1;
+  padding: 14rpx 34rpx;
+  border-radius: 44rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
+  transition: all 0.25s ease;
+}
+
+.withdraw-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+.withdraw-btn-text {
+  letter-spacing: 2rpx;
+}
+
+/* ========== 功能区 / Tab ========== */
+.section {
+  margin: 28rpx 24rpx 0;
+  padding: 0;
+}
+
+.tab-bar {
+  background: rgba(27,90,193,0.06);
+  border-radius: 44rpx;
+  overflow: hidden;
+  padding: 6rpx;
+}
+
+.tab-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.tab-inner {
+  position: relative;
+  display: flex;
+  border-radius: 44rpx;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 22rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #5C6878;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+  letter-spacing: 1rpx;
+}
+
+.tab-item.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 胶囊滑动指示器 */
+.tab-indicator {
+  position: absolute;
+  top: 6rpx;
+  height: calc(100% - 12rpx);
+  background: linear-gradient(135deg, #1B5AC1, #2563EB, #3B82F6);
+  border-radius: 38rpx;
+  z-index: 1;
+  box-shadow: 0 4rpx 16rpx rgba(27,90,193,0.3);
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== 记录列表 ========== */
+.record-list {
+  margin: 26rpx 24rpx 0;
+  padding: 0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(26,42,74,0.05);
+}
+
+.empty-icon-wrap {
+  font-size: 72rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.75;
+}
+
+.empty-text {
+  font-size: 29rpx;
+  color: #5C6878;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+}
+
+.empty-sub {
+  font-size: 23rpx;
+  color: #A0ABC0;
+}
+
+/* 记录项 - 圆角卡片 + 阴影 */
+.record-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 28rpx 26rpx;
+  border-radius: 24rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 4rpx 20rpx rgba(27,90,193,0.06);
+  transition: all 0.25s ease;
+}
+
+.record-item:active {
+  transform: scale(0.985);
+  box-shadow: 0 2rpx 12rpx rgba(27,90,193,0.08);
+}
+
+/* 左侧图标容器 */
+.record-icon {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  font-size: 30rpx;
+}
+
+.redpacket-record-icon { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+.commission-record-icon { background: linear-gradient(135deg, #1B5AC1, #3B82F6); }
+.withdraw-record-icon { background: linear-gradient(135deg, #52c41a, #73d13d); }
+
+.record-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-title {
+  display: block;
+  font-size: 28rpx;
+  color: #1A2332;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-time {
+  font-size: 23rpx;
+  color: #8898AA;
+}
+
+.record-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16rpx;
+}
+
+.record-amount {
+  font-size: 33rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.record-amount.positive {
+  color: #07C160;
+}
+
+.record-amount.negative {
+  color: #EF4444;
+}
+
+/* 状态标签 */
+.record-status {
+  font-size: 20rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.status-success {
+  background: rgba(7,193,96,0.1);
+  color: #07C160;
+}
+
+.status-pending {
+  background: rgba(245,158,11,0.12);
+  color: #D97706;
+}
+
+.status-failed {
+  background: rgba(239,68,68,0.08);
+  color: #EF4444;
+}
+
+/* 底部安全区 */
+.bottom-safe {
+  height: calc(140rpx + env(safe-area-inset-bottom));
+}

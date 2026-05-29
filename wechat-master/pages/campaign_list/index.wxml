@@ -1,0 +1,76 @@
+<view class="page-container">
+  <!-- 页面标题区域 -->
+  <view class="section-header">
+    <view class="title-line"></view>
+    <text class="page-title">活动列表</text>
+    <text class="campaign-count">共 {{campaigns.length}} 个活动</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="campaign-list" wx:if="{{!loading && campaigns.length > 0}}">
+    <view class="campaign-card" wx:for="{{campaigns}}" wx:key="id">
+      <view class="campaign-header">
+        <view class="campaign-info">
+          <text class="campaign-title">{{item.title}}</text>
+          <text class="campaign-id">活动编号: {{item.campaign_id}}</text>
+        </view>
+        <view class="status-tag {{item.status}}">
+          <text>{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="campaign-image" wx:if="{{item.banner_image || item.cover_image}}">
+        <image src="{{item.banner_image || item.cover_image}}" mode="aspectFill"></image>
+      </view>
+
+      <view class="campaign-details">
+        <view class="detail-row">
+          <view class="detail-item">
+            <text class="detail-label">活动类型</text>
+            <text class="detail-value">{{item.typeText}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">预算</text>
+            <text class="detail-value price">¥{{item.budget}}</text>
+          </view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-item">
+            <text class="detail-label">开始时间</text>
+            <text class="detail-value">{{item.start_time}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">结束时间</text>
+            <text class="detail-value">{{item.end_time}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="campaign-actions">
+        <button class="btn-action btn-view" bindtap="viewCampaign" data-id="{{item.id}}">
+          <text class="action-icon">👁</text>
+          <text>查看</text>
+        </button>
+        <button class="btn-action {{item.status === 'active' ? 'btn-end' : 'btn-activate'}}" bindtap="toggleCampaignStatus" data-id="{{item.id}}" data-status="{{item.status}}">
+          <text class="action-icon">{{item.status === 'active' ? '⏹' : '▶'}}</text>
+          <text>{{item.status === 'active' ? '冻结' : '激活'}}</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="loading-box" wx:if="{{!loading && campaigns.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无活动数据</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

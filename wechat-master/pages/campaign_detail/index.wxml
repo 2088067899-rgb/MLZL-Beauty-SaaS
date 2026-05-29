@@ -1,0 +1,211 @@
+<!--pages/campaign_detail/index.wxml-->
+<view class="container">
+  <!-- 轮播图区域 -->
+  <view class="banner-wrap">
+    <swiper 
+      class="banner" 
+      autoplay="{{true}}" 
+      interval="3000" 
+      circular="{{true}}"
+      indicator-dots="{{bannerImages.length > 1}}"
+      indicator-color="rgba(255,255,255,0.6)"
+      indicator-active-color="#ffffff"
+      bindchange="onSwiperChange"
+    >
+      <block wx:if="{{bannerImages.length > 0}}">
+        <swiper-item wx:for="{{bannerImages}}" wx:key="index">
+          <image class="banner-image" src="{{item}}" mode="aspectFill"></image>
+        </swiper-item>
+      </block>
+      <swiper-item wx:else>
+        <view class="banner-placeholder">
+          <text>{{campaign.title || '活动详情'}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+    
+    <!-- 图片计数 -->
+    <view class="banner-counter" wx:if="{{bannerImages.length > 1}}">
+      <text>{{currentSwiperIndex + 1}}/{{bannerImages.length}}</text>
+    </view>
+    
+    <!-- 虚拟数据轮播（醒目标签） -->
+    <view class="virtual-tags-wrap">
+      <swiper class="virtual-tags-swiper" autoplay="{{true}}" interval="3000" circular="{{true}}" vertical="{{true}}" indicator-dots="{{false}}">
+        <swiper-item wx:for="{{virtualTagList}}" wx:key="index">
+          <view class="virtual-tag-item">
+            <text class="tag-text">{{item}}</text>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 价格和标题区域 -->
+  <view class="price-section">
+    <view class="price-main">
+      <view class="price-left">
+        <text class="price-symbol">￥</text>
+        <text class="price-value">{{campaign.priceStr}}</text>
+        <view class="original-price-wrap" wx:if="{{campaign.original_price > campaign.price}}">
+          <text class="original-price">￥{{campaign.originalPriceStr}}</text>
+          <view class="discount-tag" wx:if="{{campaign.discount > 0}}">
+            <text>{{campaign.discount}}折</text>
+          </view>
+        </view>
+      </view>
+      <view class="share-btn" bindtap="shareToFriend">
+        <text class="share-icon">↗</text>
+        <text class="share-text">分享</text>
+      </view>
+    </view>
+    <view class="title-row">
+      <text class="title">{{campaign.title}}</text>
+    </view>
+    <view class="tags-row" wx:if="{{campaign.status === 'active'}}">
+      <view class="tag">
+        <text class="tag-dot"></text>
+        <text>限时优惠</text>
+      </view>
+      <view class="tag">
+        <text class="tag-dot"></text>
+        <text>品质保障</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 虚拟数据展示区 -->
+  <view class="virtual-data-section">
+    <view class="virtual-data-title">
+      <text>实时数据</text>
+    </view>
+    <view class="virtual-data-grid">
+      <view class="data-item">
+        <view class="data-value">{{virtualData.views}}</view>
+        <view class="data-label">人浏览</view>
+      </view>
+      <view class="data-item">
+        <view class="data-value">{{virtualData.shares}}</view>
+        <view class="data-label">人分享</view>
+      </view>
+      <view class="data-item">
+        <view class="data-value">{{virtualData.registrations}}</view>
+        <view class="data-label">人报名</view>
+      </view>
+      <view class="data-item">
+        <view class="data-value">{{virtualData.payments}}</view>
+        <view class="data-label">人支付</view>
+      </view>
+    </view>
+    <view class="scroll-notice" wx:if="{{scrollNotice}}">
+      <view class="notice-icon">🔔</view>
+      <swiper class="notice-swiper" autoplay="{{true}}" vertical="{{true}}" interval="2500">
+        <swiper-item wx:for="{{noticeList}}" wx:key="index">
+          <text class="notice-text">{{item}}</text>
+        </swiper-item>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 分隔线 -->
+  <view class="section-gap"></view>
+
+  <!-- 商家信息 -->
+  <view class="merchant-section">
+    <view class="merchant-card">
+      <view class="merchant-header">
+        <view class="merchant-avatar">
+          <text>🏪</text>
+        </view>
+        <view class="merchant-info">
+          <view class="merchant-name">{{campaign.merchant_name || '官方店铺'}}</view>
+          <view class="merchant-desc">正品保证 · 售后无忧</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品详情 -->
+  <view class="detail-section">
+    <view class="detail-title">
+      <view class="title-line"></view>
+      <text class="title-text">商品详情</text>
+      <view class="title-line"></view>
+    </view>
+    <view class="detail-content">
+      <text class="detail-text" wx:if="{{campaign.description}}">{{campaign.description}}</text>
+      <text class="detail-empty" wx:else>暂无商品详情</text>
+    </view>
+    
+    <!-- 富文本详情图片 -->
+    <view class="detail-images" wx:if="{{detailImages.length > 0}}">
+      <image wx:for="{{detailImages}}" wx:key="index" src="{{item}}" mode="widthFix" class="detail-image"></image>
+    </view>
+  </view>
+
+  <!-- 邀请码输入区域 -->
+  <view class="invite-code-section">
+    <!-- 从分享链接来的提示 -->
+    <view class="share-from-tip" wx:if="{{inviteCodeStatus === 'valid' && inviterName}}">
+      <text class="tip-icon">🎉</text>
+      <text class="tip-text">您的好友 {{inviterName}} 邀请您参加此活动</text>
+    </view>
+    
+    <view class="invite-code-header">
+      <text class="invite-code-title">🎁 使用邀请码享返现</text>
+      <text class="invite-code-desc" wx:if="{{inviteCodeStatus !== 'valid'}}">输入好友的邀请码，双方都可获得返现红包</text>
+      <text class="invite-code-desc" wx:if="{{inviteCodeStatus === 'valid'}}">已自动填充好友的邀请码，确认后即可参加活动</text>
+    </view>
+    <view class="invite-code-input-wrap">
+      <input 
+        class="invite-code-input {{inviteCodeStatus === 'valid' ? 'input-valid' : ''}}" 
+        type="text" 
+        placeholder="请输入6位邀请码" 
+        maxlength="6"
+        value="{{inviteCode}}"
+        bindinput="onInviteCodeInput"
+        disabled="{{inviteCodeStatus === 'valid'}}"
+      />
+      <view class="invite-code-hint" wx:if="{{inviteCodeStatus === 'valid'}}">
+        <text class="hint-success">✓ 邀请人：{{inviterName}}</text>
+      </view>
+      <view class="invite-code-hint" wx:if="{{inviteCodeStatus === 'invalid'}}">
+        <text class="hint-error">✗ 邀请码无效</text>
+      </view>
+      <view class="invite-code-hint" wx:if="{{inviteCodeStatus === 'self'}}">
+        <text class="hint-error">✗ 不能使用自己的邀请码</text>
+      </view>
+    </view>
+    <view class="invite-code-tip" wx:if="{{inviteCodeStatus !== 'valid'}}">
+      <text>提示：使用邀请码可获得额外返现，好友也能获得返现</text>
+    </view>
+    <view class="invite-code-tip success" wx:if="{{inviteCodeStatus === 'valid'}}">
+      <text>✓ 参加活动后双方都将获得返现红包</text>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部固定操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="action-item" bindtap="goHome">
+        <text class="action-icon">🏠</text>
+        <text class="action-text">首页</text>
+      </view>
+      <view class="action-item" bindtap="toggleCollect">
+        <text class="action-icon">{{isCollected ? '❤️' : '🤍'}}</text>
+        <text class="action-text">{{isCollected ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <view class="bar-right">
+      <view class="service-btn" bindtap="contactService">
+        <text class="btn-text">联系客服</text>
+      </view>
+      <view class="join-btn" bindtap="joinActivity">
+        <text class="btn-text">参加活动</text>
+      </view>
+    </view>
+  </view>
+</view>

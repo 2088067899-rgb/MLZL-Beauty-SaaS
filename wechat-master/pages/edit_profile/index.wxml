@@ -1,0 +1,182 @@
+<!-- pages/edit_profile/index.wxml -->
+<view class="edit-container">
+  <!-- 头像修改 -->
+  <view class="avatar-section">
+    <view class="avatar-glow"></view>
+    <view class="avatar-ring"></view>
+    <view class="avatar-wrapper" bindtap="chooseAvatar">
+      <image class="avatar" src="{{avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="avatar-edit-mask">
+        <text class="edit-text">修改头像</text>
+      </view>
+    </view>
+    <text class="avatar-hint">点击更换头像</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-card">
+    <!-- 昵称 -->
+    <view class="form-item">
+      <view class="label-icon-wrap nickname-icon">
+        <text class="label-icon-inner">👤</text>
+      </view>
+      <view class="form-body">
+        <text class="label-text">昵称</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入昵称" 
+          placeholder-class="placeholder"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+          maxlength="20"
+        />
+      </view>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <view class="label-icon-wrap phone-icon">
+        <text class="label-icon-inner">📱</text>
+      </view>
+      <view class="form-body">
+        <text class="label-text">手机号</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入手机号" 
+          placeholder-class="placeholder"
+          type="number"
+          maxlength="11"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+    </view>
+
+    <!-- 邮箱 -->
+    <view class="form-item">
+      <view class="label-icon-wrap email-icon">
+        <text class="label-icon-inner">✉️</text>
+      </view>
+      <view class="form-body">
+        <text class="label-text">邮箱</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入邮箱（选填）" 
+          placeholder-class="placeholder"
+          type="text"
+          value="{{email}}"
+          bindinput="onEmailInput"
+        />
+      </view>
+    </view>
+
+    <!-- 用户名（只读） -->
+    <view class="form-item readonly">
+      <view class="label-icon-wrap user-icon">
+        <text class="label-icon-inner">🆔</text>
+      </view>
+      <view class="form-body">
+        <text class="label-text">账号</text>
+        <text class="form-value">{{username}}</text>
+      </view>
+    </view>
+
+    <!-- 角色（只读） -->
+    <view class="form-item readonly">
+      <view class="label-icon-wrap role-icon">
+        <text class="label-icon-inner">🏷️</text>
+      </view>
+      <view class="form-body">
+        <text class="label-text">角色</text>
+        <text class="form-value">{{roleText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改密码入口 -->
+  <view class="password-card" bindtap="showPasswordModal">
+    <view class="password-left">
+      <view class="password-icon-wrap">
+        <text class="password-icon-inner">🔑</text>
+      </view>
+      <text class="password-text">修改密码</text>
+    </view>
+    <view class="arrow-wrap">
+      <text class="arrow-icon">›</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <text class="tips-text">* 修改后点击保存即可生效</text>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="btn-section">
+    <button class="save-btn" bindtap="handleSave" loading="{{saving}}" disabled="{{saving}}">
+      <view class="btn-shine"></view>
+      <text wx:if="{{!saving}}" class="save-btn-text">保存修改</text>
+      <text wx:else class="save-btn-text">保存中...</text>
+    </button>
+  </view>
+</view>
+
+<!-- 修改密码弹窗 -->
+<view class="password-modal" wx:if="{{showPasswordModal}}">
+  <view class="modal-mask" bindtap="hidePasswordModal"></view>
+  <view class="modal-content">
+    <!-- 弹窗头部渐变条 -->
+    <view class="modal-top-bar"></view>
+    <view class="modal-header">
+      <view class="modal-title-bar"></view>
+      <text class="modal-title">{{hasPassword ? '修改密码' : '设置密码'}}</text>
+      <view class="modal-close" bindtap="hidePasswordModal">✕</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="modal-item" wx:if="{{hasPassword}}">
+        <text class="modal-label">旧密码</text>
+        <input 
+          class="modal-input" 
+          type="password" 
+          placeholder="请输入旧密码"
+          password
+          value="{{oldPassword}}"
+          bindinput="onOldPasswordInput"
+        />
+      </view>
+      
+      <view class="modal-item">
+        <text class="modal-label">{{hasPassword ? '新密码' : '设置密码'}}</text>
+        <input 
+          class="modal-input" 
+          type="password" 
+          placeholder="请输入密码（至少6位）"
+          password
+          value="{{newPassword}}"
+          bindinput="onNewPasswordInput"
+        />
+      </view>
+      
+      <view class="modal-item">
+        <text class="modal-label">确认密码</text>
+        <input 
+          class="modal-input" 
+          type="password" 
+          placeholder="请再次输入密码"
+          password
+          value="{{confirmPassword}}"
+          bindinput="onConfirmPasswordInput"
+        />
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="modal-cancel" bindtap="hidePasswordModal">取消</button>
+      <button class="modal-confirm" bindtap="handleChangePassword" loading="{{changingPassword}}">
+        <view class="confirm-shine"></view>
+        {{hasPassword ? '确认修改' : '确认设置'}}
+      </button>
+    </view>
+  </view>
+</view>

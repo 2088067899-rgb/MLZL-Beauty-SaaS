@@ -1,0 +1,226 @@
+<!-- 优智创美容拓客 - 员工首页 | 全新商务蓝UI -->
+<view class="staff-page">
+
+  <!-- ========== 顶部欢迎区 ========== -->
+  <view class="welcome-header">
+    <view class="header-bg-decoration">
+      <view class="circle circle-1"></view>
+      <view class="circle circle-2"></view>
+      <view class="circle circle-3"></view>
+    </view>
+    <view class="header-content">
+      <!-- 第一行：头像 + 问候 -->
+      <view class="greeting-row">
+        <view class="avatar-wrapper">
+          <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar" mode="aspectFill"></image>
+          <view wx:else class="avatar avatar-text">{{userInfo.nickname || userInfo.name || '员'}}</view>
+          <view class="online-dot"></view>
+        </view>
+        <view class="greeting-text">
+          <view class="greeting-top">
+            <text class="greeting-title">{{greeting}}，{{userInfo.nickname || userInfo.name || '员工'}}</text>
+            <!-- 等级标签 -->
+            <view class="staff-rank-badge" wx:if="{{userInfo.rank}}">
+              <text class="rank-star">★</text>
+              <text class="rank-name">{{userInfo.rank}}</text>
+            </view>
+          </view>
+          <text class="greeting-sub">我的工作台 · {{currentTime}}</text>
+        </view>
+      </view>
+
+      <!-- 第二行：核心数据横排 -->
+      <view class="staff-data-row">
+        <view class="s-data-item">
+          <text class="s-data-val">{{statsData.shareCount}}</text>
+          <text class="s-data-label">分享</text>
+        </view>
+        <view class="s-data-sep"></view>
+        <view class="s-data-item">
+          <text class="s-data-val">{{statsData.viewCount}}</text>
+          <text class="s-data-label">浏览</text>
+        </view>
+        <view class="s-data-sep"></view>
+        <view class="s-data-item highlight">
+          <text class="s-data-val gold">¥{{statsData.promotionReward}}</text>
+          <text class="s-data-label">推广奖励</text>
+        </view>
+        <view class="s-data-sep"></view>
+        <view class="s-data-item">
+          <text class="s-data-val">{{statsData.onlineOrders + statsData.offlineOrders}}</text>
+          <text class="s-data-label">订单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 个人业绩卡片 ========== -->
+  <view class="dashboard-section-staff">
+
+    <!-- 主卡片 - 推广奖励 -->
+    <view class="hero-stat-card staff-card">
+      <view class="hero-card-inner">
+        <view class="hero-left">
+          <view class="hero-label">
+            <text class="hero-label-text">累计推广收益</text>
+            <view class="hero-badge reward-badge">
+              <text class="badge-icon">💰</text>
+              <text class="badge-text">可提现</text>
+            </view>
+          </view>
+          <view class="hero-amount-row">
+            <text class="hero-currency">¥</text>
+            <text class="hero-amount">{{statsData.totalRebate || statsData.promotionReward}}</text>
+          </view>
+          <view class="hero-sub-row">
+            <view class="hero-sub-item">
+              <text class="sub-label">返现笔数</text>
+              <text class="sub-value highlight-gold">{{statsData.rebateCount || 0}}<text class="cell-unit"> 笔</text></text>
+            </view>
+            <view class="hero-divider"></view>
+            <view class="hero-sub-item">
+              <text class="sub-label">直接推荐</text>
+              <text class="sub-value">{{statsData.directReferrals}}<text class="cell-unit"> 人</text></text>
+            </view>
+          </view>
+        </view>
+        <view class="hero-right">
+          <view class="hero-chart-icon">
+            <text class="chart-emoji">💎</text>
+          </view>
+        </view>
+      </view>
+      <view class="hero-gradient-bar staff-bar"></view>
+    </view>
+
+    <!-- 三宫格 - 员工关键指标 -->
+    <view class="metrics-grid grid-3">
+      <view class="metric-item">
+        <view class="metric-icon-wrap blue">
+          <text class="metric-emoji">📤</text>
+        </view>
+        <text class="metric-value">{{statsData.shareCount}}</text>
+        <text class="metric-label">分享次数</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-icon-wrap cyan">
+          <text class="metric-emoji">👁️</text>
+        </view>
+        <text class="metric-value">{{statsData.viewCount}}</text>
+        <text class="metric-label">浏览量</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-icon-wrap green">
+          <text class="metric-emoji">🛒</text>
+        </view>
+        <text class="metric-value">{{statsData.onlineOrders + statsData.offlineOrders}}</text>
+        <text class="metric-label">成交订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 快捷操作区 ========== -->
+  <view class="quick-actions-section">
+    <view class="section-header-new">
+      <view class="section-tag"></view>
+      <text class="section-title-text">常用工具</text>
+    </view>
+    <view class="quick-actions-scroll">
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/staff_activity/index">
+        <view class="chip-icon blue-bg">🔗</view>
+        <text class="chip-label">活动链接</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/staff_orders/index">
+        <view class="chip-icon green-bg">📦</view>
+        <text class="chip-label">我的订单</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/staff_customers/index">
+        <view class="chip-icon orange-bg">👥</view>
+        <text class="chip-label">准客户</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToTargetPage" data-url="/pages/staff_daily_report/index">
+        <view class="chip-icon purple-bg">📝</view>
+        <text class="chip-label">个人日报</text>
+      </view>
+      <view class="quick-action-chip" bindtap="goToBrowseLogs">
+        <view class="chip-icon cyan-bg">🔍</view>
+        <text class="chip-label">浏览记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 工具功能区 ========== -->
+  <view class="function-section-new">
+    <view class="section-header-new">
+      <view class="section-tag blue"></view>
+      <text class="section-title-text">全部工具</text>
+      <text class="section-count">10项</text>
+    </view>
+    <view class="function-grid-new">
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/staff_activity/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/link.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">活动链接</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/staff_orders/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/order-from.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">我的订单</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/staff_customers/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/client.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">准客户</text>
+      </view>
+      <view class="func-item" bindtap="goToTargetPage" data-url="/pages/staff_daily_report/index">
+        <view class="func-icon-box">
+          <image src="/images/menu/daily.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">个人日报</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/ranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">员工排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/teamranking.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">团队排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/many-people.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">全部团</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/group-individual.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">团长排名</text>
+      </view>
+      <view class="func-item">
+        <view class="func-icon-box">
+          <image src="/images/menu/voucher.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">核销记录</text>
+      </view>
+       <view class="func-item" bindtap="goToBrowseLogs">
+        <view class="func-icon-box">
+          <image src="/images/menu/browse.png" class="func-img" mode="aspectFit"></image>
+        </view>
+        <text class="func-name">浏览记录</text>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 180rpx;"></view>
+</view>
+
+<custom-tab-bar></custom-tab-bar>

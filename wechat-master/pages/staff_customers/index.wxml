@@ -1,0 +1,121 @@
+<view class="page-container">
+  <!-- 搜索区域 -->
+  <view class="search-section">
+    <view class="search-bar">
+      <input 
+        class="search-input" 
+        placeholder="搜索客户昵称/手机号" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+      <view class="clear-btn" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-row">
+      <view class="stats-item">
+        <text class="stats-value">{{statistics.total_customers}}</text>
+        <text class="stats-label">总客户</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value">{{statistics.customers_with_orders}}</text>
+        <text class="stats-label">已消费</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value">{{statistics.total_orders}}</text>
+        <text class="stats-label">订单数</text>
+      </view>
+    </view>
+    <view class="stats-row">
+      <view class="stats-item">
+        <text class="stats-value price">¥{{statistics.total_amount}}</text>
+        <text class="stats-label">消费金额</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value">{{statistics.total_browses}}</text>
+        <text class="stats-label">浏览次数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-value">{{customerList.length}}</text>
+        <text class="stats-label">本页客户</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 客户列表 -->
+  <view class="customer-section">
+    <view class="section-header">
+      <view class="header-line"></view>
+      <text class="header-title">客户列表</text>
+      <text class="customer-count">共 {{customerList.length}} 位客户</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-box" wx:if="{{loading && customerList.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 客户卡片 -->
+    <view class="customer-list" wx:if="{{!loading || customerList.length > 0}}">
+      <view class="customer-card" wx:for="{{customerList}}" wx:key="id" bindtap="goToCustomerDetail" data-id="{{item.id}}">
+        <view class="customer-left">
+          <view class="customer-avatar">
+            <image src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+            <view class="vip-badge" wx:if="{{item.order_count > 0}}">VIP</view>
+          </view>
+        </view>
+        
+        <view class="customer-center">
+          <view class="customer-name-row">
+            <text class="customer-name">{{item.nickname}}</text>
+            <text class="customer-phone">{{item.phone || '未绑定手机'}}</text>
+          </view>
+          <view class="customer-meta-row">
+            <text class="meta-item">
+              <text class="meta-icon">📦</text>
+              <text>{{item.order_count}}单</text>
+            </text>
+            <text class="meta-item">
+              <text class="meta-icon">💰</text>
+              <text>¥{{item.total_amount}}</text>
+            </text>
+            <text class="meta-item">
+              <text class="meta-icon">👁</text>
+              <text>{{item.browse_count}}次</text>
+            </text>
+          </view>
+          <view class="customer-time-row">
+            <text class="time-text">注册: {{item.created_at}}</text>
+            <text class="time-text" wx:if="{{item.last_buy_time !== '暂无购买'}}">最后购买: {{item.last_buy_time}}</text>
+            <text class="time-text highlight" wx:if="{{item.last_buy_time === '暂无购买'}}">暂无购买</text>
+          </view>
+        </view>
+        
+        <view class="customer-right">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && customerList.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无客户数据</text>
+      <text class="empty-hint">客户数据将在用户注册后显示</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{customerList.length > 0}}">
+      <text wx:if="{{loading && customerList.length > 0}}">加载中...</text>
+      <text wx:if="{{!hasMore && customerList.length > 0}}">没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+</view>

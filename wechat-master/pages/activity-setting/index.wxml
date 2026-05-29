@@ -1,0 +1,67 @@
+<view class="page-container">
+  <view class="section">
+    <view class="section-title">选择活动</view>
+    <picker bindchange="onCampaignChange" value="{{pickerIndex}}" range="{{campaignList}}" range-key="title">
+      <view class="picker-row">
+        <text>{{selectedCampaign ? selectedCampaign.title : '请选择活动'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign}}">
+    <view class="section-title">基本信息</view>
+    <view class="form-item">
+      <text class="form-label">活动标题</text>
+      <input class="form-input" value="{{formData.title}}" data-field="title" bindinput="onInputChange" placeholder="请输入活动标题"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">商家名称</text>
+      <input class="form-input" value="{{formData.merchant_name}}" data-field="merchant_name" bindinput="onInputChange" placeholder="请输入商家名称"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">商家电话</text>
+      <input class="form-input" type="number" value="{{formData.merchant_phone}}" data-field="merchant_phone" bindinput="onInputChange" placeholder="请输入商家电话"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">商家地址</text>
+      <input class="form-input" value="{{formData.merchant_address}}" data-field="merchant_address" bindinput="onInputChange" placeholder="请输入商家地址"/>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign}}">
+    <view class="section-title">虚拟数据设置</view>
+    <view class="form-item">
+      <text class="form-label">虚拟浏览量</text>
+      <input class="form-input" type="number" value="{{formData.virtual_views}}" data-field="virtual_views" bindinput="onInputChange" placeholder="请输入"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">虚拟报名数</text>
+      <input class="form-input" type="number" value="{{formData.virtual_registrations}}" data-field="virtual_registrations" bindinput="onInputChange" placeholder="请输入"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">虚拟参与数</text>
+      <input class="form-input" type="number" value="{{formData.virtual_participates}}" data-field="virtual_participates" bindinput="onInputChange" placeholder="请输入"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">虚拟分享数</text>
+      <input class="form-input" type="number" value="{{formData.virtual_shares}}" data-field="virtual_shares" bindinput="onInputChange" placeholder="请输入"/>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{selectedCampaign}}">
+    <view class="section-title">活动状态</view>
+    <view class="form-item switch-item">
+      <text class="form-label">暂停活动</text>
+      <switch checked="{{formData.isPaused}}" bindchange="onSwitchChange" color="#1890ff"/>
+    </view>
+  </view>
+
+  <view class="btn-container" wx:if="{{selectedCampaign}}">
+    <button class="save-btn" bindtap="saveSettings">保存设置</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
